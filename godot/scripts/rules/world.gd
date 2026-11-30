@@ -117,6 +117,9 @@ func resolve_event(s: Dictionary, choice_index: int, line_index := -1) -> Dictio
 	var flips_before: int = s.flips.size()
 	var fx: Dictionary = choice.effects
 	apply_effects(s, fx)
+	for pid in fx.get("relations", {}):   # how other parties take it ("*": all of them)
+		for rp in rivals(s):
+			if pid == "*" or rp.id == pid: change_relation(s, rp.id, float(fx.relations[pid]), "your answer to %s" % ev.title.to_lower())
 	var extra = ""
 	if fx.has("patron"): extra += patron_answer(s, fx.patron)
 	if fx.has("secretAnswer"): extra += scandal_answer(s, fx.secretAnswer)

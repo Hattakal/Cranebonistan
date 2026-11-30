@@ -217,7 +217,7 @@ For when the short list is done: a picture of its own for one event.
 | Have | File | Headline |
 |---|---|---|
 |   | `events/hot_mic.jpg` | Hot mic: you called Erland farmers "simple" |
-|   | `events/interview_trap.jpg` | A tough interview on Channel One |
+|   | `events/interview_trap.jpg` | A tough interview on Eagle TV |
 |   | `events/tax_promise.jpg` | Rally crowd demands: "No more taxes!" |
 
 ### Scandal

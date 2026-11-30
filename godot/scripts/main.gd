@@ -36,6 +36,10 @@ func _shot(args: Dictionary) -> void:
 	render()
 	for i in 20: await get_tree().process_frame
 	if args.has("hover"): _map.hover_kind = String(args.get("hoverkind", "")); _map.hover = args.hover; _map._mouse = _map.to_screen(Vector2(1300, 980)); _map.queue_redraw()
+	if args.has("isolated"):   # --isolated=1 (with --weeks between 72 and 104): every party your enemy, and the warning
+		S.queue.clear()
+		for rp in G.rivals(S): S.relations[rp.id] = -60.0
+		G.isolation_monthly(S)
 	if args.has("promises"):   # --promises=1: three big promises made, for the flagship or the Platform page
 		for id in ["queues_L_big", "cost_of_living_L_big", "how_many_L_big"]: G.act_pledge(S, id)
 	if args.has("flagship"):

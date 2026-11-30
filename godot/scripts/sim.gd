@@ -189,6 +189,7 @@ func monthly_update(s: Dictionary) -> void:
 	serious_monthly(s)
 	communities_monthly(s)
 	relations_monthly(s)
+	isolation_monthly(s)
 	flagship_monthly(s)
 	steer_monthly(s)
 	figures_monthly(s)

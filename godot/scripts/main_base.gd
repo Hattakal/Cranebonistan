@@ -660,7 +660,7 @@ func _paper(width := 820, can_down := true) -> Paper:
 	p.closed.connect(func(): if _sheet_layer.get_child_count() <= 1: _sheet_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE)
 	p.put_down.connect(func(): _down_key = _front_key())
 	return p
-const KINDS := {"flagship": "Flagship promise", "crisis": "Crisis", "opportunity": "Opportunity", "trap": "Tricky moment", "scandal": "Scandal", "regional": "Regional issue", "foreign": "Foreign affairs", "followup": "Consequences", "secret": "In confidence", "violence": "Political violence"}
+const KINDS := {"flagship": "Flagship promise", "crisis": "Crisis", "opportunity": "Opportunity", "trap": "Tricky moment", "scandal": "Scandal", "regional": "Regional issue", "foreign": "Foreign affairs", "followup": "Consequences", "secret": "In confidence", "violence": "Political violence", "warning": "Before the election"}
 ## The styles among `lines`, in the order of TONES: [{"tone", "idx": indices into lines}].
 var _shot_words := false
 var _route_edit := false     # choosing stops on the map

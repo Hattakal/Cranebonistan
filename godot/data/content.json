@@ -5800,7 +5800,8 @@
   {
    "id": "interview_trap",
    "kind": "trap",
-   "title": "A tough interview on Channel One",
+   "source": "eagle",
+   "title": "A tough interview on Eagle TV",
    "text": "A famous interviewer asks you live on air: \"Should Alinni have more autonomy, yes or no?\" Your advisers are frantically waving at you from behind the camera.",
    "choices": [
     {

@@ -18,6 +18,36 @@
 ## Settings and texts: data/coalition.json.
 extends "res://scripts/rules/campaign.gd"
 
+## A warning before the election, in year two and again in year three (data/coalition.json
+## ISOLATION): every party in parliament counts you as an enemy, so even coming first
+## would leave you in opposition. Fires once per window, only while it is true.
+func isolation_monthly(s: Dictionary) -> void:
+	var iso: Dictionary = COALITION.get("ISOLATION", {})
+	if iso.is_empty() or s.result: return
+	var m: int = int(s.week / WEEKS_PER_MONTH)
+	var wins: Array = iso.get("months", [])
+	for i in mini(wins.size(), iso.get("events", []).size()):
+		if m < int(wins[i][0]) or m > int(wins[i][1]) or s.flags.has("isolation:%d" % i): continue
+		var others: Array = rivals(s)
+		if others.is_empty() or others.any(func(p): return party_stance(s, "player", p.id) != "enemy"): return
+		s.flags["isolation:%d" % i] = s.week
+		var closest: Dictionary = ssort(others, func(a, b): return relation(s, b.id) - relation(s, a.id))[0]
+		var top: Dictionary = ssort(others, func(a, b): return float(s.lastSupport.get(b.id, 0)) - float(s.lastSupport.get(a.id, 0)))[0]
+		var fill = {"closest": closest.short, "closest_leader": closest.leader, "closest_id": closest.id, "top": top.short, "top_leader": top.leader}
+		var ev = _fill_all(iso.events[i].duplicate(true), fill)
+		s.queue.append({"type": "event", "id": ev.id, "event": ev})
+		return
+
+## Fills {placeholders} in every string of a dictionary or list, keys included.
+func _fill_all(v, fill: Dictionary):
+	if v is String: return v.format(fill)
+	if v is Array: return v.map(func(x): return _fill_all(x, fill))
+	if v is Dictionary:
+		var out = {}
+		for k in v: out[String(k).format(fill)] = _fill_all(v[k], fill)
+		return out
+	return v
+
 ## A text from data/coalition.json TEXT. `you`: the player's party is the one it is
 ## about, so use the "<key>_you" version when there is one.
 func coalition_text(key: String, fill := {}, you := false) -> String:

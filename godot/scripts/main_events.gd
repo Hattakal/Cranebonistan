@@ -53,6 +53,10 @@ func _effects_lines(box: VBoxContainer, fx: Dictionary) -> void:
 			var away: bool = absi(int(s.to) - mine) > absi(int(s.from) - mine)
 			tags.append("Stance change: %s → %s%s" % [G.stance_name(s.axis, s.from), G.stance_name(s.axis, s.to), " (away from your manifesto)" if away else ""])
 	tags.append_array(d.tags)
+	for pid in fx.get("relations", {}):
+		var amt: float = float(fx.relations[pid])
+		var who: String = "every other party" if pid == "*" else (G.party_of(S, pid).short if G.party_of(S, pid) else pid)
+		tags.append(("Warms %s to you" if amt > 0 else "Cools %s toward you") % who)
 	if tags.size(): box.add_child(Look.label(" · ".join(tags), "body_italic", 12, Look.MUTED, true))
 
 # ----- Events: the front page, what you say, how you say it, how it played -----
@@ -161,7 +165,10 @@ func _result_body(p: Paper, title: String, res: Dictionary, strap := "", picture
 	if res.get("quote"):
 		p.add(Look.label("%s: “%s”" % [player.leader, res.quote], "news_bold", 26, Look.INK, true))
 	else:
-		p.add(Look.label("You chose to %s." % (res.label.substr(0, 1).to_lower() + res.label.substr(1).trim_suffix(".")), "news_bold", 24, Look.INK, true))
+		var lab: String = String(res.label).strip_edges()
+		if lab.begins_with("\"") or lab.begins_with("“"):   # the answer is already words: the leader said them
+			p.add(Look.label("%s: “%s”" % [player.leader, lab.trim_prefix("\"").trim_prefix("“").trim_suffix("\"").trim_suffix("”")], "news_bold", 26, Look.INK, true))
+		else: p.add(Look.label("You chose to %s." % (lab.substr(0, 1).to_lower() + lab.substr(1).trim_suffix(".")), "news_bold", 24, Look.INK, true))
 	var dl = res.get("delivery")
 	if dl:
 		p.text(dl.press, 17, "news_italic")
