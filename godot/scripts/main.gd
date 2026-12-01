@@ -88,6 +88,9 @@ func _shot(args: Dictionary) -> void:
 			await get_tree().process_frame
 			_files._scroll.scroll_vertical = int(args.scroll)
 	if args.has("region"): _files.S = S; _files.open_region(args.region)
+	if args.has("revisit"):   # --revisit=cranbia_5: as if you toured it two months ago (with --district: the warning on its sheet)
+		S.queue.clear()
+		S.districts[String(args.revisit)].lastVisit = S.week - 2 * G.WEEKS_PER_MONTH
 	if args.has("district"): _district_sheet(args.district)
 	if args.has("tour"):
 		S.queue.clear()
@@ -157,6 +160,11 @@ func _shot(args: Dictionary) -> void:
 	if args.has("raise"):
 		S.queue.clear()
 		_raise_sheet(G.raise_options(S)[int(args.raise)])
+	if args.has("glow"):   # --glow=cranbia_5: the lamplight after a trip there, caught a moment in
+		S.queue.clear()
+		render()
+		_map.trip(String(args.glow), "+2.4%")
+		await get_tree().create_timer(0.9).timeout
 	if args.has("then"):
 		# move on to the next poll and catch the motion part-way
 		var target = S.polls.size() + 1

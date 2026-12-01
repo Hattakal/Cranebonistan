@@ -350,19 +350,26 @@ func draw_offers(s: Dictionary) -> Array:
 	return shuffle(s, pool).slice(0, 2).map(func(o): return o.id)
 
 ## When the actions are spent: one small thing before bed (CONFIG.smallTask, content.json
-## SMALL_TASKS). Almost nothing: a little warmth at home, once a turn.
+## SMALL_TASKS). A little help, once a turn, where you toured this month (else at home).
 func small_task_ready(s: Dictionary) -> bool:
 	return s.result == null and s.queue.is_empty() and s.actionsLeft <= 0 and int(s.get("smallTaskWeek", -1)) != s.week
 
 func act_small_task(s: Dictionary) -> Dictionary:
 	if not small_task_ready(s): return {"ok": false, "text": "Not now."}
 	s.smallTaskWeek = s.week
-	var home_region: String = ""
-	for city in MAP.cities:
-		if city.name == s.get("home", ""): home_region = city.area
-	var amt: float = float(C.get("smallTask", 0.01))
-	for pop in s.pops:
-		if home_region == "" or pop.region == home_region: pop.goodwill.player = clampf2(pop.goodwill.player + amt, -2, 2)
+	# where it helps: the province you toured this month, else your home province
+	var where: String = ""
+	for d in DISTRICTS:
+		if s.week - int(s.districts[d.id].get("lastVisit", -999)) < WEEKS_PER_MONTH: where = d.id
+	if where == "":
+		for d in DISTRICTS:
+			if d.cities.has(String(s.get("home", ""))): where = d.id
 	var tasks: Array = SMALL_TASKS if SMALL_TASKS.size() else [{"title": "Answer the letters", "text": "You answered the letters. Nobody will notice, except the people who wrote them."}]
 	var tk: Dictionary = pick(s, tasks)
-	return {"ok": true, "text": String(tk.text).format({"leader": player_party(s).leader, "home": s.get("home", "")}), "title": tk.title}
+	var text: String = String(tk.text).format({"leader": player_party(s).leader, "home": s.get("home", "")})
+	if where == "": return {"ok": true, "text": text, "title": tk.title}
+	var k: float = float(C.get("smallTask", 0.15))   # a share of a full trip, in one province
+	var ba: Array = boost_shown(s, where, VISIT_AWARE * k, VISIT_GOODWILL * k)
+	var d = district_by_id(where)
+	return {"ok": true, "title": tk.title, "district": where, "before": ba[0], "after": ba[1],
+		"text": "%s Your vote in %s: %s%% → %s%%." % [text, d.name, fmt1(ba[0] * 100), fmt1(ba[1] * 100)]}

@@ -56,7 +56,10 @@ func _district_sheet(id: String) -> void:
 			row.add_child(ob)
 		p.add(row)
 	var block: String = G.visit_block(S)
-	var go = p.button("Tour %s this month" % d.name, func():
+	var rv: Dictionary = G.revisit(S, id)
+	if rv.k < 1.0 and block == "":   # say so before you go, not after
+		p.callout("You were here %s: a trip now counts for %d%% of a full one. Somewhere you haven't been lately counts in full; here, in %d month%s." % ["last month" if rv.since < 1.5 else "%d months ago" % int(round(rv.since)), Game.jround(rv.k * 100), int(ceil(rv.left)), "" if int(ceil(rv.left)) == 1 else "s"])
+	var go = p.button(("Tour %s this month" % d.name) + ("  ·  %d%%" % Game.jround(rv.k * 100) if rv.k < 1.0 else ""), func():
 		var res: Dictionary = G.act_visit(S, id)
 		if not res.ok:
 			_toast(res.text); return
@@ -97,9 +100,11 @@ func _tour_result(p: Paper, res: Dictionary, from_desk := false) -> void:
 		var w: String = ", ".join(res.why)
 		p.small(w.substr(0, 1).to_upper() + w.substr(1) + ".", Look.INK)
 	p.small(("The provinces close by heard about it too, a little.") if rally else ("The rest of %s heard about it too, a little." % r.name))
+	var gain: float = (float(res.after) - float(res.before)) * 100
 	p.actions([p.button("Back to work", func():
 		if from_desk and S.queue.size() and S.queue[0].type == "rally": G.dismiss_front(S)
-		_done(p))])
+		_done(p)
+		_map.trip(String(res.district), ("%+.1f%%" % gain) if absf(gain) < 10 else ("%+d%%" % Game.jround(gain))))])
 	p.top()
 
 ## This week's convoy stop, as the local paper ran it.

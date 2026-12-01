@@ -8,7 +8,7 @@ extends SceneTree
 ##   right | wrong80 | wrong (the best or worst choices and wordings), only_<style> (one style all
 ##   game), alinni (Alinni first), appease (keep the rivals sweet, every pact), dirt (money only
 ##   for digging), dirtymoney (every offer taken) | cleanmoney (only public money)
-## flags (comma-separated) switch parts off: notrips,nospeak,nobudget,nomoney,nooffices,noclaim;
+## flags (comma-separated) switch parts off: notrips,nospeak,nobudget,nomoney,nooffices;
 ## image: most of the budget on TV and social media (recognition and the leader's image)
 const STYLES := {
 	"populist": {"m": {"nation": 0, "system": 0, "society": 3, "order": 1, "economy": 1, "welfare": 1, "foreign": 1}, "tone": "fiery"},

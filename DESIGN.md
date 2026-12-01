@@ -572,6 +572,12 @@ See the file table in [README.md](README.md). *History:* the browser prototype s
 
 ## 11. Directions decided (November 2026), not built yet
 
+### Trips matter more; the evening counts (December 2026)
+
+After two outside reviews found the monthly trip had the best feedback in the game but barely moved results (a test player without trips did as well as one with them), the designer doubled trips (CONFIG.tripPower 2; the convoy keeps its own strength), asked for a warning before going back too soon, and for visuals that sell it. The province sheet now says, before you go, "You were here 2 months ago: a trip now counts for 63% of a full one", and the button carries the percentage. After a trip (and a convoy stop) the province glows with lamplight on the map and your gain rises out of it ("+2.4%").
+
+"The evening" (one small thing when the actions are spent) was a placebo (+0.01 goodwill at home). Now it does a sixth of a trip (CONFIG.smallTask 0.15) in the province you toured this month, else your home province, and says what it did ("Your vote in Giloford: 21.0% → 21.6%"), with a small glow on the map.
+
 ### Causes removed (December 2026)
 
 The designer removed "causes" (claim up to two sides you have spoken for; your claim on them grows as you speak): promises do the same job more concretely. Your open big promises now count as your causes (speaking for them grows your claim on the issue; they count among the issues you care about in relations). Measured (best wording, two seeds): centrist 38.5% → 29.4%, populist 27.4% → 25.8%; causes had mostly carried the centrist, who was the strongest anyway.

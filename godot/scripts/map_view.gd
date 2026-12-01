@@ -29,6 +29,7 @@ var _pin_rects = {}           # story id -> Rect2 (screen)
 var party_color := Look.RED
 var _shown = {}               # colours on screen, easing towards fills
 var _flash = {}               # region id -> 1..0, after it changes hands
+var _trips = {}               # province id -> {t: 1..0, text, size}: you were just there
 var tip_provider: Callable     # (id, kind) -> Array of lines; first is the title
 
 var zoom = 1.0
@@ -67,6 +68,12 @@ func setup(game) -> void:
 	clip_contents = true
 	queue_redraw()
 
+## You were just in a province (a trip, a convoy stop, an evening's work): it glows with
+## lamplight and your gain rises out of it. size: 1 a trip, less for smaller things.
+func trip(id: String, text: String, size := 1.0) -> void:
+	_trips[id] = {"t": 1.0, "text": text, "size": size}
+	queue_redraw()
+
 ## A region changed hands: ring it for a moment.
 func flash(id: String) -> void:
 	_flash[id] = 1.0
@@ -98,6 +105,10 @@ func _process(d: float) -> void:
 	for id in _flash.keys():
 		_flash[id] -= d / 1.6
 		if _flash[id] <= 0: _flash.erase(id)
+		moving = true
+	for id in _trips.keys():
+		_trips[id].t = float(_trips[id].t) - d / 3.2
+		if _trips[id].t <= 0: _trips.erase(id)
 		moving = true
 	if moving: queue_redraw()
 
@@ -276,6 +287,22 @@ func _draw() -> void:
 				for p in poly: sp.append(o + p * s)
 				sp.append(sp[0])
 				draw_polyline(sp, Color(Look.LAMP, 0.95), maxf(2.0, 5.0 * s), true)
+	# where you just were: lamplight on the province, the gain rising out of it
+	for id in _trips:
+		var tr: Dictionary = _trips[id]
+		var t: float = float(tr.t)
+		var glow: float = sin(minf(1.0, (1.0 - t) * 4.0) * PI * 0.5) * t   # quick in, slow out
+		for dd in districts:
+			if dd.id != id: continue
+			for poly in dd.polys:
+				var sp = PackedVector2Array()
+				for p in poly: sp.append(o + p * s)
+				draw_colored_polygon(sp, Color(Look.LAMP, 0.55 * glow * float(tr.size)))
+				sp.append(sp[0])
+				draw_polyline(sp, Color(Look.LAMP, glow), maxf(2.5, (4.0 + (1.0 - t) * 14.0) * s), true)
+			var lp: Vector2 = to_screen(Vector2(dd.label[0], dd.label[1])) - Vector2(0, (1.0 - t) * 50.0 + 34.0)
+			var fs: int = int(Look.fs(30 if float(tr.size) >= 1.0 else 20))
+			_text(lp, String(tr.text), Look.font("display_bold"), fs, Color(Look.LAMP, minf(1.0, t * 2.0)), Color(Look.N950, minf(0.9, t * 2.0)))
 	# regions that just changed hands ring outwards
 	for id in _flash:
 		var t: float = _flash[id]

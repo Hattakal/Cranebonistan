@@ -217,7 +217,8 @@ func _build() -> void:
 	_board.small_task.connect(func():
 		var r: Dictionary = G.act_small_task(S)
 		if r.ok: _toast(r.text)
-		_after_change())
+		_after_change()
+		if r.get("district", "") != "": _map.trip(String(r.district), "%+.1f%%" % ((float(r.after) - float(r.before)) * 100), 0.5))
 	left.add_child(_board)
 	_files = Files.new()
 	_files.G = G

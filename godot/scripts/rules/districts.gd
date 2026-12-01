@@ -139,18 +139,36 @@ func visit_block(s: Dictionary) -> String:
 	return ""
 
 ## What makes this trip bigger or smaller. Returns the multiplier and the reasons, in words.
+## How much a trip here counts after the last one: {k (0.5..1), since (months), left (months
+## until it counts in full)}; k 1 when you haven't been lately (CONFIG revisitMonths, revisitLow).
+func revisit(s: Dictionary, id: String) -> Dictionary:
+	var st: Dictionary = s.districts[id]
+	if not st.has("lastVisit"): return {"k": 1.0, "since": 99.0, "left": 0.0}
+	var since: float = float(s.week - int(st.lastVisit)) / WEEKS_PER_MONTH
+	var span: float = float(C.get("revisitMonths", 8))
+	if since >= span: return {"k": 1.0, "since": since, "left": 0.0}
+	return {"k": lerpf(float(C.get("revisitLow", 0.5)), 1.0, since / span), "since": since, "left": span - since}
+
+## Raise your standing in one province and keep the number on the map honest: the shown
+## projection moves by what really changed. Returns [before, after] (your share there).
+func boost_shown(s: Dictionary, id: String, aware: float, goodwill: float) -> Array:
+	var d = district_by_id(id)
+	var exact_before: float = float(district_result(s, d, score_context(s)).you)
+	var before: float = float(s.projection.get(id, {}).get("you", exact_before))
+	district_boost(s, id, aware, goodwill)
+	var real: Dictionary = district_result(s, d, score_context(s))
+	var after: float = clampf2(before + (float(real.you) - exact_before), 0.0, 0.95)
+	s.projection[id] = _with_share(s.projection.get(id, real), d, "player", after)
+	return [before, after]
+
 func visit_power(s: Dictionary, id: String) -> Dictionary:
 	var d = district_by_id(id)
 	var st: Dictionary = s.districts[id]
 	var why: Array = []
 	# going back soon helps less; after CONFIG.revisitMonths they're glad to see you again
-	var k = 1.0
-	if st.has("lastVisit"):
-		var since: float = float(s.week - int(st.lastVisit)) / WEEKS_PER_MONTH
-		var span: float = float(C.get("revisitMonths", 8))
-		if since < span:
-			k = lerpf(float(C.get("revisitLow", 0.5)), 1.0, since / span)
-			why.append("they saw you %s" % ("last month" if since < 1.5 else "%d months ago" % int(round(since))))
+	var rv: Dictionary = revisit(s, id)
+	var k: float = rv.k
+	if rv.k < 1.0: why.append("they saw you %s" % ("last month" if rv.since < 1.5 else "%d months ago" % int(round(rv.since))))
 	# the money set aside for trips this quarter
 	var m: float = minf(float(s.get("roadFund", 0)), float(s.get("roadPerTrip", 0)))
 	if m > 0:
@@ -195,7 +213,7 @@ func act_visit(s: Dictionary, id: String) -> Dictionary:
 	var block = visit_block(s)
 	if block: return {"ok": false, "text": block}
 	s.lastVisit = s.week
-	return tour(s, id)
+	return tour(s, id, float(C.get("tripPower", 1.0)))
 
 ## The leader in a province: a monthly trip, or (rally = true) the campaign convoy's stop,
 ## `mult` times as strong; a trip warms the rest of the region a little, a rally the
