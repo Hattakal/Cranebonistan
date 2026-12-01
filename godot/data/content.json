@@ -15918,7 +15918,7 @@
      "label": "Return the money and apologise",
      "effects": {
       "awareness": 0.06,
-      "money": -6,
+      "money": -12,
       "leader": -0.15,
       "goodwill": [
        {
@@ -15941,6 +15941,139 @@
        }
       ]
      }
+    },
+    {
+     "label": "Call it a smear planted by the government",
+     "effects": {
+      "awareness": 0.1,
+      "leader": -0.15,
+      "relations": {
+       "nup": -10
+      },
+      "followup": {
+       "event": "leak_proof",
+       "months": [
+        3,
+        5
+       ]
+      },
+      "goodwill": [
+       {
+        "who": {
+         "region": "fauraifai"
+        },
+        "amt": -0.6
+       },
+       {
+        "who": {
+         "lean": {
+          "nation": "<-30"
+         }
+        },
+        "amt": -0.4
+       },
+       {
+        "who": {
+         "lean": {
+          "system": "<-25"
+         }
+        },
+        "amt": 0.15
+       },
+       {
+        "who": {},
+        "amt": -0.1
+       }
+      ]
+     },
+     "lines": [
+      {
+       "tone": "statesman",
+       "text": "These documents surfaced the week we passed the NUP in Fauran. I'll let voters judge the timing."
+      },
+      {
+       "tone": "fiery",
+       "text": "The government forges a bank statement and the papers print it. That tells you who's afraid of us.",
+       "sharp": true,
+       "risk": 0.6,
+       "react": [
+        {
+         "who": {
+          "class": "middle"
+         },
+         "amt": -0.08
+        }
+       ]
+      },
+      {
+       "tone": "folksy",
+       "text": "Funny how the paperwork always turns up when someone's winning."
+      },
+      {
+       "tone": "hopeful",
+       "text": "They can print whatever they like. People in Fauran know who has stood with them."
+      }
+     ]
+    },
+    {
+     "label": "Say every party takes foreign money, and name the NUP's",
+     "effects": {
+      "awareness": 0.08,
+      "leader": -0.1,
+      "trust": -3,
+      "relations": {
+       "nup": -10,
+       "oc": -5
+      },
+      "goodwill": [
+       {
+        "who": {
+         "region": "fauraifai"
+        },
+        "amt": -0.7
+       },
+       {
+        "who": {
+         "lean": {
+          "nation": "<-30"
+         }
+        },
+        "amt": -0.5
+       },
+       {
+        "who": {
+         "lean": {
+          "system": "<-25"
+         }
+        },
+        "amt": 0.1
+       },
+       {
+        "who": {},
+        "amt": -0.12
+       }
+      ]
+     },
+     "lines": [
+      {
+       "tone": "statesman",
+       "text": "If we are going to talk about foreign money, let's talk about all of it: the NUP's Golban lobbyists first."
+      },
+      {
+       "tone": "fiery",
+       "text": "The NUP has taken Golban money for twenty years and nobody printed a bank statement. Why now?",
+       "sharp": true,
+       "risk": 0.55
+      },
+      {
+       "tone": "folksy",
+       "text": "Every party in that parliament has a cousin abroad with a chequebook. Ours just got photographed."
+      },
+      {
+       "tone": "hopeful",
+       "text": "Let's ban foreign money for every party, starting tomorrow. I'll sign first."
+      }
+     ]
     }
    ]
   },
@@ -15990,7 +16123,7 @@
      "label": "Return the money and apologise",
      "effects": {
       "awareness": 0.06,
-      "money": -5,
+      "money": -10,
       "leader": -0.2,
       "goodwill": [
        {
@@ -16007,6 +16140,141 @@
        }
       ]
      }
+    },
+    {
+     "label": "Call the emails a forgery planted by the government",
+     "effects": {
+      "awareness": 0.1,
+      "leader": -0.2,
+      "relations": {
+       "nup": -10
+      },
+      "followup": {
+       "event": "leak_proof",
+       "months": [
+        3,
+        5
+       ]
+      },
+      "goodwill": [
+       {
+        "who": {
+         "lean": {
+          "nation": "<-25"
+         }
+        },
+        "amt": -0.7
+       },
+       {
+        "who": {
+         "region": "alinni",
+         "nationality": "cranebonian"
+        },
+        "amt": -0.5
+       },
+       {
+        "who": {
+         "lean": {
+          "system": "<-25"
+         }
+        },
+        "amt": 0.15
+       },
+       {
+        "who": {},
+        "amt": -0.12
+       }
+      ]
+     },
+     "lines": [
+      {
+       "tone": "statesman",
+       "text": "Emails can be written by anyone. I would like to see the originals, and so should every journalist."
+      },
+      {
+       "tone": "fiery",
+       "text": "Treason? The only treason here is a government forging emails to save its seats.",
+       "sharp": true,
+       "risk": 0.65,
+       "react": [
+        {
+         "who": {
+          "class": "middle"
+         },
+         "amt": -0.08
+        }
+       ]
+      },
+      {
+       "tone": "folksy",
+       "text": "I can't get my printer to work. Apparently I run a secret channel to the Trueants."
+      },
+      {
+       "tone": "hopeful",
+       "text": "Nobody who has heard me speak about Alinni believes a word of this."
+      }
+     ]
+    },
+    {
+     "label": "Say every party takes foreign money, and name the NUP's",
+     "effects": {
+      "awareness": 0.08,
+      "leader": -0.15,
+      "trust": -3,
+      "relations": {
+       "nup": -10,
+       "oc": -5
+      },
+      "goodwill": [
+       {
+        "who": {
+         "lean": {
+          "nation": "<-25"
+         }
+        },
+        "amt": -0.8
+       },
+       {
+        "who": {
+         "region": "alinni",
+         "nationality": "cranebonian"
+        },
+        "amt": -0.6
+       },
+       {
+        "who": {
+         "lean": {
+          "system": "<-25"
+         }
+        },
+        "amt": 0.1
+       },
+       {
+        "who": {},
+        "amt": -0.15
+       }
+      ]
+     },
+     "lines": [
+      {
+       "tone": "statesman",
+       "text": "Every party in this country has foreign friends. The NUP's are simply better at shredding paper."
+      },
+      {
+       "tone": "fiery",
+       "text": "The NUP has taken Golban money for twenty years. Where are their emails?",
+       "sharp": true,
+       "risk": 0.6
+      },
+      {
+       "tone": "folksy",
+       "text": "Show me a party with clean pockets and I'll show you a party with no pockets."
+      },
+      {
+       "tone": "hopeful",
+       "text": "Let's ban foreign money for every party, starting tomorrow. I'll sign first."
+      }
+     ]
     }
    ]
   },
@@ -16502,6 +16770,7 @@
   },
   {
    "id": "defence_maths",
+   "improbable": "promised a defence plan that, by the economists' sums, would cost more than every hospital in the country",
    "kind": "followup",
    "deck": false,
    "title": "Generals praise you; economists do the maths",
@@ -16746,6 +17015,7 @@
   },
   {
    "id": "pension_maths",
+   "improbable": "promised pensions that every major economist said would cost a third of the national budget",
    "kind": "followup",
    "deck": false,
    "title": "Economists: your pension promise would bankrupt the state",
@@ -19554,10 +19824,10 @@
    "id": "dillihan",
    "source": "a Dillihan state company",
    "chance": 0.2,
-   "title": "₱12M through a Dillihan state energy company",
+   "title": "₱24M through a Dillihan state energy company",
    "note": "Secret foreign money. If it leaks, Fauran and nationalists will never forgive you.",
    "effects": {
-    "money": 12,
+    "money": 24,
     "scandal": {
      "event": "leak_dillihan",
      "chance": 0.06
@@ -19568,10 +19838,10 @@
    "id": "trueants",
    "source": "the Southern Trueant government",
    "chance": 0.15,
-   "title": "₱10M from Southern Trueant intermediaries",
+   "title": "₱20M from Southern Trueant intermediaries",
    "note": "Secret foreign money from the country that claims Alinni. The most dangerous money there is.",
    "effects": {
-    "money": 10,
+    "money": 20,
     "scandal": {
      "event": "leak_trueants",
      "chance": 0.07

@@ -47,6 +47,7 @@ Put a file in your mod's `data/` folder with the **same name** as the game's fil
 | `names.json` | Name pools by background (`POOLS`, by region `REGIONS` and by country abroad `FOREIGN`), and `YES_MEN`: one name in every background's language, for the yes-men who fill a drifting party |
 | `tours.json` | Stories from the leader's trips |
 | `carlos.json`, `margaret.json` | What Carlos and Margaret say |
+| `papers.json` | The newspapers' nameplates (motto, price), and the two papers at the end of the game (ENDING) |
 | `news.json` | What the rules write about the parties and the country: rival scandals, new leaders, splits, their tours, adverts and leaks, the start of the campaign, new arguments, stories in the news, your own politicians quitting |
 | `mapmodes.json` | The map's modes (names, legends) and how distress is worked out |
 

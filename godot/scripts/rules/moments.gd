@@ -420,3 +420,89 @@ func build_profile(s: Dictionary) -> Dictionary:
 		"memes": rec.memes, "gaffes": rec.gaffes, "statements": rec.quotes.size(),
 		"style": style_profile(s).label, "signature": signature,
 	}
+
+# ---------- The two papers at the end ----------
+## The paper on your side: one you own, else one you sponsor, else the one that likes you most.
+func friendly_outlet(s: Dictionary) -> Variant:
+	var me: Dictionary = player_party(s)
+	var best = null
+	var bv = -INF
+	for o in OUTLETS:
+		if not (o.kind in ["paper", "tabloid", "business", "network", "online", "public"]): continue
+		var v: float = outlet_favour(s, o, me)
+		if s.media[o.id].get("owner", "") == "player": v += 10
+		if v > bv:
+			bv = v; best = o
+	return best
+
+## The paper against you: the one whose slant is furthest from your manifesto.
+func hostile_outlet(s: Dictionary, not_id: String) -> Variant:
+	var me: Dictionary = player_party(s)
+	var best = null
+	var bv = -INF
+	for o in OUTLETS:
+		if o.id == not_id or not (o.kind in ["paper", "tabloid", "business", "network", "online"]): continue
+		if s.media[o.id].get("owner", "") == "player" or s.media[o.id].get("sponsor", "") == "player": continue
+		var pos: Dictionary = o.get("pos", {})
+		if pos.is_empty(): continue
+		var d = 0.0
+		for ax in pos: d += absf(float(pos[ax]) - float(me.manifesto[ax]))
+		d = d / pos.size() - outlet_favour(s, o, me) * 40
+		if d > bv:
+			bv = d; best = o
+	return best
+
+## How the result reads: majority | government | largest | opposition | small.
+func result_kind(s: Dictionary) -> String:
+	var r: Dictionary = s.result
+	if r.majority: return "majority"
+	var gov = r.get("coalition", {}).get("government")
+	if gov and gov.members.has("player"): return "government"
+	if r.playerWon: return "largest"
+	return "opposition" if float(r.votes.get("player", 0)) / maxf(0.0001, dsum(r.votes)) >= 0.1 else "small"
+
+## What the friendly paper celebrates.
+func paper_praise(s: Dictionary) -> Dictionary:
+	var kept: Array = s.pledges.filter(func(pl): return pl.status == "kept").map(func(pl): return pledge_by_id(pl.id).title)
+	var open_big: Array = s.pledges.filter(func(pl): return pl.status == "open" and pledge_by_id(pl.id) and pledge_by_id(pl.id).size == "big").map(func(pl): return pledge_by_id(pl.id).title)
+	var best_region = ""
+	var best_share = 0.0
+	for rg in REGIONS:
+		var v = 0.0
+		var t = 0.0
+		for d in DISTRICTS:
+			if d.region != rg.id: continue
+			var x: Dictionary = s.get("projection", {}).get(d.id, {})
+			for k in x.get("votes", {}): t += float(x.votes[k])
+			v += float(x.get("votes", {}).get("player", 0))
+		if t > 0 and v / t > best_share:
+			best_share = v / t; best_region = rg.name
+	var owned = []
+	for row in ownership_table(s):
+		if row.owners.size() and row.owners[0].party == "player": owned.append(String(row.label).to_lower())
+	return {"kept": kept, "promises": open_big, "region": best_region, "regionShare": best_share, "owned": owned, "memes": int(s.record.memes)}
+
+## What the hostile paper holds against you, every item specific: promises broken (what you
+## said making it, and breaking it), the same debate argued both ways, promises the experts
+## called impossible, and money taken from the people your words attacked.
+func paper_charges(s: Dictionary) -> Dictionary:
+	var broken = []
+	for pl in s.pledges:
+		if pl.status != "broken": continue
+		var pd = pledge_by_id(pl.id)
+		if pd == null: continue
+		broken.append({"promise": pd.title, "made": {"text": String(pl.get("quote", pd.title)), "week": int(pl.week), "title": String(pl.get("title", ""))},
+			"broke": {"text": String(pl.get("brokenQuote", "")), "week": int(pl.get("weekDone", pl.week)), "title": String(pl.get("brokenTitle", ""))}})
+	var same: Array = contradictions(s).filter(func(c): return String(c.first.get("title", "")) != "" and c.first.title == c.second.title)
+	var money = []
+	var quotes: Array = s.record.quotes.filter(func(q): return q.get("spoken", true))
+	for m in s.record.money:
+		if not m.dirty: continue
+		var foreign: bool = foreign_deal(String(m.get("offer", ""))) != null
+		var against = null   # the words that money contradicts: nationalist or hawkish for foreign money, against business for business money
+		for q in quotes:
+			var sh: Dictionary = q.get("shift", {})
+			var hit: bool = (float(sh.get("nation", 0)) <= -8 or float(sh.get("foreign", 0)) <= -8) if foreign else (float(sh.get("economy", 0)) <= -8 or float(sh.get("welfare", 0)) <= -8)
+			if hit and (against == null or absi(int(q.week) - int(m.week)) < absi(int(against.week) - int(m.week))): against = q
+		if against: money.append({"source": m.source, "amount": float(m.get("amount", 0)), "week": int(m.week), "foreign": foreign, "quote": against})
+	return {"broken": broken.slice(0, 4), "same": same.slice(0, 2), "improbable": s.record.get("improbable", []), "money": money.slice(0, 3)}

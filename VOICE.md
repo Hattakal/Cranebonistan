@@ -224,4 +224,4 @@ Carlos is the voice of headquarters: the advisor who hypes you up, spins every n
 | `tip_7` | Staying out of a fight is allowed. Nobody can quote what you didn't say. |
 | `tip_8` | Business money is easy money. Just don't let anyone see the receipt. |
 | `tip_9` | The Country file lists every problem we could talk about. Problems are opportunities, boss. |
-| `tip_10` | Your causes are your brand. Two is the limit; pick the ones with the most angry voters. |
+| `tip_10` | Your big promises are your brand. Make them where the angry voters are, and keep them. |

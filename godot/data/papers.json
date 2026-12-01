@@ -31,5 +31,43 @@
   "motto": "",
   "price": "₱10.00",
   "founded": 1990
+ },
+ "ENDING": {
+  "_note": "The two papers at the end of the game: page one is the paper on your side (one you own, else sponsor, else the one that likes you most), page two the paper furthest from your worldview. Headlines and ledes by how the result reads (majority, government, largest, opposition, small). Fill-ins: {party} {leader} {home} {region} {share} {n}.",
+  "friendly": {
+   "kicker": "Election special",
+   "headlines": {
+    "majority": "{party} wins it all",
+    "government": "{party} takes its seat at the cabinet table",
+    "largest": "{party} is the country's largest party",
+    "opposition": "A new force in parliament",
+    "small": "The start of something"
+   },
+   "ledes": {
+    "majority": "Four years ago {leader} was a mayor nobody outside {home} had heard of. Last night {country} gave {party} a majority of its own.",
+    "government": "From a back room in {home} to the cabinet table in four years: {party} is in government.",
+    "largest": "No party won more votes. Whatever the others agree behind closed doors, last night belonged to {party}.",
+    "opposition": "The old parties held on, just. But {party} is in parliament now, and it isn't leaving.",
+    "small": "Every movement starts small. {party} has its first voters, and they are not going anywhere."
+   },
+   "quote": "The words that defined a campaign",
+   "kept": "Promises kept",
+   "promises": "What {leader} has promised {country}",
+   "region": "{region} gave {party} {share}% of its vote.",
+   "owned": "Nobody owns the argument on {list} like {party} does.",
+   "memes": "{n} moments the whole country shared.", "memesOne": "One moment the whole country shared."
+  },
+  "hostile": {
+   "kicker": "The record",
+   "broken": "Promised, then broken",
+   "same": "The same argument, both ways",
+   "improbable": "Promises the experts called impossible",
+   "improbableLine": "{leader} {text}.",
+   "money": "Taking the money, attacking the people who gave it",
+   "moneyForeign": "Money from abroad, flags at home",
+   "moneyLine": "Took ₱{amount}M from {source}.",
+   "blamed": "Groups {leader} blamed along the way: {list}.",
+   "clean": "Even this paper had to admit it: no broken promises, no money from anyone {leader} attacked."
+  }
  }
 }

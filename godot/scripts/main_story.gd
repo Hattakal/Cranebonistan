@@ -122,20 +122,30 @@ func _founding_build(p: Paper) -> void:
 
 
 ## The ending: an opinion column on the campaign (the columnist: coalition.json COLUMN).
+## The end of the game: two papers. Page one is the paper on your side, page two the one
+## against you, with the record: promises broken, the same argument both ways, promises the
+## experts called impossible, money from the people your words attacked (data/papers.json ENDING).
 func _profile_sheet() -> void:
-	var pr: Dictionary = G.build_profile(S)
+	_friendly_page(_paper(860, false))
+
+func _end_fill() -> Dictionary:
+	var you: Dictionary = G.player_party(S)
+	return {"party": you.name, "leader": you.leader, "home": S.home if String(S.get("home", "")) != "" else "a small town", "country": G.COUNTRY.name}
+
+func _paper_info(id: String) -> Dictionary:
+	var pd: Dictionary = Mods.data("papers")
+	for x in pd.get("PAPERS", []):
+		if x.id == id: return x
+	return pd.get("DEFAULT", {})
+
+func _end_masthead(p: Paper, o, kicker: String) -> void:
+	var name: String = String(o.name) if o else "The Evening Paper"
+	p.masthead(String(_paper_info(String(o.id) if o else "").get("motto", "")), name, "%s · %s" % [kicker, G.date_label(S.week, false)])
+
+## The result in one paragraph: share, seats, rank, and who governs now.
+func _result_para() -> String:
 	var you: Dictionary = G.player_party(S)
 	var r: Dictionary = S.result
-	var col: Dictionary = G.COALITION.get("COLUMN", {})
-	var oc: Dictionary = G.COALITION.get("OUTCOMES", {}).get(r.get("coalition", {}).get("outcome", ""), {})
-	var fill = {"party": you.name, "leader": you.leader}
-	var p = _paper(860, false)
-	p.source(String(col.get("outlet", _outlet("herald"))), "Opinion · %s" % G.date_label(S.week, false))
-	p.heading(String(oc.get("headline", pr.headline)).format(fill) if oc.has("headline") else String(pr.headline).capitalize(), 40)
-	if oc.has("line"): p.text(String(oc.line).format(fill), 19, "news_italic")
-	if col.has("author"): p.small("By %s, %s" % [col.author, col.get("role", "")], Look.INK)
-	p.rule(1)
-	# the result, and who governs now
 	var tot: float = G.dsum(r.votes)
 	var share: float = float(r.votes.get("player", 0)) / tot * 100 if tot > 0 else 0.0
 	var seats: int = int(r.seats.national.get("player", 0))
@@ -151,40 +161,94 @@ func _profile_sheet() -> void:
 		var pmp = G.party_of(S, pm)
 		para += " The new government is %s, with %s as Prime Minister." % [("%s alone" % names[0]) if names.size() == 1 else "a coalition of " + Game.and_list(names), "you" if pm == "player" else ("%s of the %s" % [pmp.leader, pmp.short]) if pmp else "nobody yet"]
 	elif r.has("coalition"): para += " Nobody could put a government together."
-	p.text(para, 17)
-	p.text("Four years ago almost nobody had heard of %s. This column's verdict: %s. %s" % [you.leader, pr.archetype.title, pr.archetype.line], 17)
-	if pr.signature: p.quote(pr.signature.text, "%s, %s" % [you.leader, G.date_label(pr.signature.week, false)])
-	if pr.contradictions.size():
+	return para
+
+func _friendly_page(p: Paper) -> void:
+	p.clear()
+	var E: Dictionary = Mods.data("papers").get("ENDING", {}).get("friendly", {})
+	var you: Dictionary = G.player_party(S)
+	var fill: Dictionary = _end_fill()
+	var kind: String = G.result_kind(S)
+	var pr: Dictionary = G.build_profile(S)
+	var praise: Dictionary = G.paper_praise(S)
+	_end_masthead(p, G.friendly_outlet(S), String(E.get("kicker", "")))
+	p.heading(String(E.get("headlines", {}).get(kind, "")).format(fill), 40)
+	p.text(String(E.get("ledes", {}).get(kind, "")).format(fill), 19, "news_italic")
+	p.text(_result_para(), 17)
+	if pr.signature:
+		p.add(Look.caps(String(E.get("quote", "")).format(fill), 12, Look.MUTED, 2))
+		p.quote(pr.signature.text, "%s, %s" % [you.leader, G.date_label(pr.signature.week, false)])
+	var fl = S.get("flagship", {})
+	if typeof(fl) == TYPE_DICTIONARY and not fl.is_empty(): p.boxed("On every poster", "“%s”" % String(fl.quote).trim_prefix("\"").trim_suffix("\""))
+	if praise.kept.size():
+		p.add(Look.caps(String(E.get("kept", "")).format(fill), 12, Look.MUTED, 2))
+		for t in praise.kept: p.text("• " + t, 16)
+	if praise.promises.size():
+		p.add(Look.caps(String(E.get("promises", "")).format(fill), 12, Look.MUTED, 2))
+		for t in praise.promises: p.text("• " + t, 16)
+	var bits = []
+	if praise.region != "": bits.append(String(E.get("region", "")).format(fill.merged({"region": praise.region, "share": Game.jround(praise.regionShare * 100)})))
+	if praise.owned.size(): bits.append(String(E.get("owned", "")).format(fill.merged({"list": Game.and_list(praise.owned)})))
+	if praise.memes > 0: bits.append(String(E.get("memesOne" if praise.memes == 1 else "memes", "")).format(fill.merged({"n": praise.memes})))
+	if bits.size(): p.text(" ".join(bits), 16)
+	p.actions([p.button("What the other papers say  →", func(): _hostile_page(p))])
+	p.top()
+
+func _hostile_page(p: Paper) -> void:
+	p.clear()
+	var H: Dictionary = Mods.data("papers").get("ENDING", {}).get("hostile", {})
+	var you: Dictionary = G.player_party(S)
+	var fill: Dictionary = _end_fill()
+	var pr: Dictionary = G.build_profile(S)
+	var ch: Dictionary = G.paper_charges(S)
+	var r: Dictionary = S.result
+	var fo = G.friendly_outlet(S)
+	_end_masthead(p, G.hostile_outlet(S, String(fo.id) if fo else ""), String(H.get("kicker", "")))
+	var oc: Dictionary = G.COALITION.get("OUTCOMES", {}).get(r.get("coalition", {}).get("outcome", ""), {})
+	p.heading(String(oc.get("headline", pr.headline)).format(fill) if oc.has("headline") else String(pr.headline).capitalize(), 40)
+	if oc.has("line"): p.text(String(oc.line).format(fill), 19, "news_italic")
+	p.text("Four years ago almost nobody had heard of %s. This paper's verdict: %s. %s" % [you.leader, pr.archetype.title, pr.archetype.line], 17)
+	var any = false
+	if ch.broken.size():
+		any = true
 		p.rule(1)
-		p.add(Look.caps("Where you said one thing, then the opposite", 12, Look.RED, 2))
-		for c in pr.contradictions:
+		p.add(Look.caps(String(H.get("broken", "")), 12, Look.RED, 2))
+		for b in ch.broken:
+			p.add(Look.label("“%s”" % b.promise, "news_bold", 19, Look.INK, true))
+			if String(b.broke.text) != "": p.add(_said_pair(b.made.merged({"spoken": true}), b.broke.merged({"spoken": true}), null))
+	if ch.same.size():
+		any = true
+		p.rule(1)
+		p.add(Look.caps(String(H.get("same", "")), 12, Look.RED, 2))
+		for c in ch.same:
 			var ax = Game.by_id(G.AXES, c.axis)
 			var side_of = func(q) -> String: return (ax.left if float(q.shift[c.axis]) < 0 else ax.right).to_lower()
-			p.add(Look.label("On %s: first %s, then %s." % [ax.issue.to_lower(), side_of.call(c.first), side_of.call(c.second)], "news_bold", 19, Look.INK, true))
+			p.add(Look.label("On %s: first %s, then %s." % [String(c.first.title), side_of.call(c.first), side_of.call(c.second)], "news_bold", 19, Look.INK, true))
 			p.add(_said_pair(c.first, c.second, side_of))
-	if pr.betrayed.size():
+	if ch.improbable.size():
+		any = true
 		p.rule(1)
-		p.add(Look.caps("Promises broken", 12, Look.RED, 2))
-		for b in pr.betrayed:
-			p.add(Look.label("To %s:" % b.group, "news_bold", 17, Look.INK, true))
-			p.add(_said_pair({"text": b.promised, "week": b.promisedWeek, "spoken": b.get("promisedSpoken", true)}, {"text": b.now, "week": b.week, "spoken": b.get("nowSpoken", true)}, null))
-	if pr.blamed.size(): p.text("Groups you blamed along the way: %s." % ", ".join(pr.blamed), 15)
-	var dirty: Array = pr.money.filter(func(m): return m.dirty)
-	if dirty.size():
-		var counts = {}
-		var total = 0.0
-		for m in dirty:
-			counts[m.source] = int(counts.get(m.source, 0)) + 1
-			total += float(m.get("amount", 0))
-		var times = ["", "", "twice", "three times", "four times", "five times"]
-		var parts: Array = counts.keys().map(func(k): return k if counts[k] == 1 else "%s (%s)" % [k, times[counts[k]] if counts[k] < times.size() else "%d times" % counts[k]])
-		p.text("You took money from %s: ₱%sM in all." % [Game.and_list(parts), Game.fmt1(total)], 15)
-	if pr.crisis: p.text("The crisis: %s.%s" % [pr.crisis.name, " Your own campaign helped bring it about." if pr.crisis.blamed else ""], 15)
+		p.add(Look.caps(String(H.get("improbable", "")), 12, Look.RED, 2))
+		for x in ch.improbable: p.text(String(H.get("improbableLine", "{text}")).format(fill.merged({"text": x.text})) + " Asked about it: “%s”" % String(x.answer), 17)
+	if ch.money.size():
+		any = true
+		p.rule(1)
+		var foreign_only: bool = ch.money.all(func(m): return m.foreign)
+		p.add(Look.caps(String(H.get("moneyForeign" if foreign_only else "money", "")), 12, Look.RED, 2))
+		for m in ch.money:
+			p.add(Look.label(String(H.get("moneyLine", "")).format({"amount": Game.fmt1(m.amount), "source": m.source}) + " (%s)" % G.date_label(m.week, false), "news_bold", 18, Look.INK, true))
+			p.quote(String(m.quote.text).trim_prefix("\"").trim_suffix("\""), "%s, %s" % [you.leader, G.date_label(int(m.quote.week), false)])
+	if pr.blamed.size():
+		any = true
+		p.text(String(H.get("blamed", "")).format(fill.merged({"list": ", ".join(pr.blamed)})), 15)
+	if not any: p.text(String(H.get("clean", "")).format(fill), 17, "news_italic")
+	if pr.crisis: p.text("The crisis: %s.%s" % [pr.crisis.name, " %s's own campaign helped bring it about." % you.leader if pr.crisis.blamed else ""], 15)
 	var pl = func(n: int, w: String) -> String: return "%d %s%s" % [n, w, "" if n == 1 else "s"]
 	p.small("Speaking style: %s · %s · %s · %s" % [pr.style, pl.call(pr.statements, "statement"), pl.call(pr.memes, "viral moment"), pl.call(pr.gaffes, "gaffe")], Look.INK)
-	p.actions([p.button("Found a new party", func():
+	p.actions([p.button("←  The friendly paper", func(): _friendly_page(p), false), p.button("Found a new party", func():
 		p.close()
 		_founding_sheet(), false), p.button("Close", func(): p.close())])
+	p.top()
 
 ## Two things the leader said, side by side: what came first and what came later.
 func _said_pair(first: Dictionary, second: Dictionary, side_of) -> Control:

@@ -293,7 +293,6 @@ func _init() -> void:
 					tone = keep
 					if r.ok:
 						did = true
-						if not off.has("noclaim") and G.claim_block(s, d.axis, side) == "": G.act_claim(s, d.axis, side)
 						break
 				if not did:
 					for opt in G.raise_options(s):

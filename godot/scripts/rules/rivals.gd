@@ -460,7 +460,7 @@ func core_issues(s, p: Dictionary) -> Array:
 	return ssort(AXES.map(func(ax): return ax.id), func(x, y): return float(care[y]) - float(care[x])).slice(0, 2)
 
 ## How much a party cares about each issue, averaging 1 (CONFIG.relations careFloor,
-## careOwned): the issues it owns (and, for you, your causes) count most, a strong
+## careOwned): the issues it owns (and, for you, your big promises) count most, a strong
 ## position more than a mild one, the rest barely.
 func issue_care(s, p: Dictionary) -> Dictionary:
 	var rc: Dictionary = C.get("relations", {})
@@ -470,7 +470,7 @@ func issue_care(s, p: Dictionary) -> Dictionary:
 		var pos: float = float(p.manifesto[ax.id])
 		var key: String = side_key(ax.id, "L" if pos < 0 else "R")
 		var own: float = ownership_of(s, p.id, key) if s != null and s.has("ownership") else 0.0
-		var cause: float = 1.0 if (s != null and p.get("isPlayer", false) and s.get("signature", []).has(key)) else 0.0
+		var cause: float = 1.0 if (s != null and p.get("isPlayer", false) and promised_cause(s, key)) else 0.0
 		var v: float = float(rc.get("careFloor", 0.3)) + absf(pos) / 60.0 + minf(1.0, own * 3.0 + cause) * float(rc.get("careOwned", 1.5))
 		w[ax.id] = v
 		tot += v

@@ -6,11 +6,6 @@ func manifesto_side(s: Dictionary, axis: String) -> String:
 	var st = stance_of(player_party(s).manifesto[axis])
 	return "L" if st <= 1 else ("R" if st >= 3 else "")
 
-func drop_signature(s: Dictionary, key: String) -> void:
-	s.signature = s.signature.filter(func(k): return k != key)
-	if s.ownership.has(key): s.ownership[key].erase("player")
-	s.log.append({"week": s.week, "kind": "action", "text": "Stopped campaigning on %s." % side_label(key).to_lower()})
-
 # ---------- Communities ----------
 func act_community(s: Dictionary, city: String) -> Dictionary:
 	if in_campaign(s): return {"ok": false, "text": "No time to build during the campaign."}

@@ -712,11 +712,6 @@ func _debates() -> void:
 	head.add_child(hl)
 	_eyebrow("What %s is arguing about" % G.COUNTRY.name, hl)
 	_p("Join a debate by speaking for one side. In a major debate the whole country is watching: your exact words get quoted, and can go viral or become a gaffe. In smaller ones a line mostly shapes how you come across.", hl, Look.TXT, 14)
-	var cs = _row(hl, 6)
-	cs.add_child(Look.dcaps("Your causes (%d of %d)" % [S.signature.size(), int(G.C.maxSignatureIssues)], 11, Look.DIM, 1))
-	if S.signature.is_empty(): cs.add_child(Look.dlabel("None yet. Speak for a side, then make it yours.", "body", 12, Look.DIM))
-	for key in S.signature:
-		cs.add_child(_btn("★ %s · drop" % G.side_label(key), func(): G.drop_signature(S, key); changed.emit(), blocked))
 	for pr in [["Actions " + G.period_word(S), "%d of %d left" % [left, int(G.C.campaign.actionsPerWeek) if G.in_campaign(S) else int(G.C.actionsPerMonth)]], ["Taken seriously", "%d · reach ×%s" % [Game.jround(G.serious_of(S)), Game.fmt1(G.debate_reach(S))]]]:
 		var b = VBoxContainer.new()
 		b.add_child(Look.dcaps(pr[0], 10, Look.DIM, 1))
@@ -862,20 +857,11 @@ func _debate_card(d: Dictionary, to: Control, blocked: bool) -> void:
 		var tip = "Heat +%d, pushes the argument toward %s." % [Game.jround(pv.heat), pv.side.to_lower()]
 		if pv.shift.from != pv.shift.to: tip += "\nVoters will see you move from %s to %s on %s." % [G.stance_name(d.axis, pv.shift.from), G.stance_name(d.axis, pv.shift.to), ax.issue.to_lower()]
 		if mine != "" and mine != side: tip += "\nThis is against your manifesto."
-		if pv.mine: tip += "\nIt's one of your causes: your claim on it grows."
+		if pv.mine: tip += "\nYou've made a big promise on this side: your claim on it grows."
 		elif pv.owner != "" and pv.owner != "player": tip += "\n%s owns this side, so the attention helps them too." % G.party_of(S, pv.owner).short
 		var b = _btn("Speak for " + pv.side.to_lower(), func(): speak.emit(d.id, side), blocked, mine == side)
 		b.tooltip_text = tip
 		row.add_child(b)
-	for side in ["L", "R"]:
-		var key = Game.side_key(d.axis, side)
-		if S.spoke.has(key) and not S.signature.has(key):
-			var mb = _btn("Make %s our cause" % (ax.left if side == "L" else ax.right).to_lower(), func():
-				var res: Dictionary = G.act_claim(S, d.axis, side)
-				toast.emit(res.text)
-				changed.emit(), G.claim_block(S, d.axis, side) != "")
-			mb.tooltip_text = G.claim_block(S, d.axis, side) if G.claim_block(S, d.axis, side) != "" else "Free. Every time you speak for it, your claim on the issue grows, and heat on it helps you most."
-			row.add_child(mb)
 	v.add_child(row)
 
 func _raise_card(opt: Dictionary, to: Control, blocked: bool) -> void:

@@ -334,11 +334,19 @@ A month before the election, a televised debate is its own large event: an openi
 
 Win condition, for now: the largest party in the Assembly. Forming a government becomes the win condition in a later update.
 
-### 6.3 The end screen — Built
+### 6.3 The end screen — Built (two papers since December 2026)
 
-Not a list of events, but **a profile of the leader written by a hostile newspaper**: an archetype title earned by how the game was played, contradictions side by side with dates ("On immigration: first nationalist, then multicultural", then the two quotes), who was blamed, who was betrayed, who paid, and the headline the country remembers. If the satire works, the player should recognise themselves in it.
+**Two papers** (the designer, December 2026; replaced a single hostile column). Page one is the paper on your side: one you own, else one you sponsor, else the outlet that likes you most. It celebrates: a headline and lede by how the result reads (majority, government, largest party, opposition, small), the result, the words that defined the campaign, the flagship "on every poster", promises kept, the big promises still to deliver, your best region, the issues you own, your viral moments. "What the other papers say" turns to page two: the outlet whose slant is furthest from your manifesto, with the record, every item specific:
 
-*Fixed after the first playtest:* the contradictions section repeated the same quote in several pairs and counted taking in defectors as a statement. Now each statement appears once, different issues come first, plain choices are reported as actions (with the event they answered) rather than quotes, and only position-taking statements count as broken promises. *Fourth playtest:* the side-by-side layout replaced dated quotes that didn't say which side each was on.
+- **Promised, then broken:** each broken promise, with what you said making it and what you said breaking it, side by side with dates and the debates.
+- **The same argument, both ways:** contradictions only within the same debate or story (not "progressive, then traditional" across different subjects).
+- **Promises the experts called impossible:** events marked "improbable" in content.json (the defence plan economists say costs more than every hospital, the pension promise that would bankrupt the state), with how you answered.
+- **Taking the money, attacking the people who gave it:** dirty business money beside your lines against business; foreign money ("Money from abroad, flags at home") beside your nationalist or hawkish lines.
+- The archetype verdict, the groups you blamed, the crisis if your campaign helped cause it; if there is nothing, the paper admits it.
+
+Texts in data/papers.json ENDING.
+
+*Before:* a profile by a hostile newspaper: archetype, contradictions by issue with dates, who was blamed, betrayed and paid. *Fixed after the first playtest:* each statement once, different issues first, plain choices reported as actions. *Fourth playtest:* side-by-side quotes.
 
 ---
 
@@ -563,6 +571,14 @@ See the file table in [README.md](README.md). *History:* the browser prototype s
 - Election night district by district; standing aside in districts; forming a government.
 
 ## 11. Directions decided (November 2026), not built yet
+
+### Causes removed (December 2026)
+
+The designer removed "causes" (claim up to two sides you have spoken for; your claim on them grows as you speak): promises do the same job more concretely. Your open big promises now count as your causes (speaking for them grows your claim on the issue; they count among the issues you care about in relations). Measured (best wording, two seeds): centrist 38.5% → 29.4%, populist 27.4% → 25.8%; causes had mostly carried the centrist, who was the strongest anyway.
+
+### Foreign money from enemies doubled (December 2026)
+
+The designer: Dillihan and Trueant money is called highly risky, so it should pay like it. Both doubled (₱24M and ₱20M up front, ₱4M a quarter). Their leaks got two ways to wriggle, with exact words: call it a smear planted by the government (anti-system voters like it; the proof may surface months later; the NUP cools) or say every party takes foreign money and name the NUP's (trust falls; NUP and OC cool). Returning the money now costs what you were given, ₱12M or ₱10M.
 
 ### Why parties warm to each other (decided December 2026)
 

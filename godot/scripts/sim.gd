@@ -91,7 +91,7 @@ func new_game(opts := {}) -> Dictionary:
 		"version": SAVE_VERSION, "seed": seed, "rng": seed & M32, "week": 0, "money": 0.0,
 		"trust": float(C.trustStart), "trustHistory": [],
 		"salMod": {}, "ownership": {}, "queue": [], "news": [], "polls": [], "log": [], "deck": [],
-		"flips": [], "flags": {}, "scheduled": [], "scandals": [], "dossiers": [], "signature": [],
+		"flips": [], "flags": {}, "scheduled": [], "scandals": [], "dossiers": [],
 		"actionsLeft": int(C.actionsPerMonth), "lastSupport": null, "lastBudget": null,
 		"world": {"jobs": 55.0, "prices": 45.0, "migration": 58.0, "border": 40.0, "unrest": 32.0},
 		"climate": {}, "permSal": {}, "agenda": {"offered": [], "done": false, "used": []},
@@ -367,10 +367,18 @@ func act_speak(s: Dictionary, id: String, side: String, line_index: int) -> Dict
 	var r: Dictionary = super(s, id, side, line_index)
 	if r.get("ok", false):
 		r.broken = break_pledges(s, d.axis, side, String(d.get("topic", d.id)))
+		for pl in s.pledges:   # the words that broke it, for the papers at the end
+			if pl.status == "broken" and int(pl.get("weekDone", -1)) == s.week and not pl.has("brokenQuote"):
+				pl.brokenQuote = String(r.get("quote", ""))
+				pl.brokenTitle = String(d.title)
 		var pd = speech_pledge(s, d, side)
 		if pd:
 			act_pledge(s, pd.id)
 			r.pledged = pd.title
+			var made = pledge_of(s, pd.id)
+			if made:   # and the words that made it
+				made.quote = String(r.get("quote", ""))
+				made.title = String(d.title)
 		_track(s, "Speaking on " + (String(d.title) if d else "a debate"), b)
 	return r
 
@@ -379,6 +387,10 @@ func act_raise(s: Dictionary, opt: Dictionary, side: String, line_index: int) ->
 	var r: Dictionary = super(s, opt, side, line_index)
 	if r.get("ok", false):
 		r.broken = break_pledges(s, opt.axis, side, String(opt.get("topic", opt.get("ref", ""))))
+		for pl in s.pledges:
+			if pl.status == "broken" and int(pl.get("weekDone", -1)) == s.week and not pl.has("brokenQuote"):
+				pl.brokenQuote = String(r.get("quote", ""))
+				pl.brokenTitle = String(opt.title)
 		_track(s, "Starting a debate: " + String(opt.title), b)
 	return r
 

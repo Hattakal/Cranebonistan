@@ -110,7 +110,16 @@ func _shot(args: Dictionary) -> void:
 			cv._skip()
 			for k in int(args.get("negstep", "0")): cv.step_negotiation()   # --negstep=1|2: counteroffers, verdicts
 		else: await get_tree().create_timer(float(args.coalition)).timeout
-	if args.has("profile"): _profile_sheet()
+	if args.has("record") and S.result:   # --record=1: a made-up record for the end papers (a promise made and broken, foreign money, an improbable promise)
+		S.pledges.append({"id": "queues_L_big", "week": 40, "status": "broken", "weekDone": 150, "quote": "Every nurse we lost, we will hire back, and twenty thousand more.", "title": "Hospitals and schools", "brokenQuote": "We can't afford a nurse on every corner. The money has to come from somewhere.", "brokenTitle": "Who pays for the state?"})
+		S.pledges.append({"id": "cost_of_living_L_big", "week": 60, "status": "open"})
+		S.pledges.append({"id": "scrap_border_fence", "week": 30, "status": "kept"})
+		S.record.money.append({"week": 70, "source": "a Dillihan state company", "amount": 24.0, "dirty": true, "offer": "dillihan"})
+		S.record.quotes.append({"week": 90, "text": "Not one more field in Fauran for Dillihan's cattle. Not one.", "title": "Is the border safe?", "tone": "fiery", "spoken": true, "statement": true, "shift": {"nation": -12}})
+		S.record.improbable = [{"week": 120, "text": "promised a defence plan that, by the economists' sums, would cost more than every hospital in the country", "answer": "Say security has no price", "title": "Generals praise you; economists do the maths"}]
+	if args.has("profile"):
+		_profile_sheet()
+		if args.has("hostile"): _hostile_page(_sheet_layer.get_child(-1))
 	if args.has("country"): _country_sheet(args.country)
 	if args.has("margaret"):
 		_advisor.margaret(args.margaret)

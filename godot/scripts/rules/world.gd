@@ -117,6 +117,9 @@ func resolve_event(s: Dictionary, choice_index: int, line_index := -1) -> Dictio
 	var flips_before: int = s.flips.size()
 	var fx: Dictionary = choice.effects
 	apply_effects(s, fx)
+	if ev.get("improbable"):   # a promise the experts call impossible: the papers will remember
+		if not s.record.has("improbable"): s.record.improbable = []
+		s.record.improbable.append({"week": s.week, "text": String(ev.improbable), "answer": String(choice.label), "title": String(ev.title)})
 	for pid in fx.get("relations", {}):   # how other parties take it ("*": all of them)
 		for rp in rivals(s):
 			if pid == "*" or rp.id == pid: change_relation(s, rp.id, float(fx.relations[pid]), "your answer to %s" % ev.title.to_lower())
@@ -422,7 +425,7 @@ func fan_preview(s: Dictionary, d: Dictionary, side: String) -> Dictionary:
 	var sign = -1.0 if side == "L" else 1.0
 	var room_heat = 1.0 - d.heat / 120.0
 	var room_lean = 1.0 - maxf(0, d.lean * sign) / 110.0
-	return {"heat": DEBATE_FAN_HEAT * reach * room_heat, "lean": DEBATE_FAN_LEAN * reach * sign * room_lean, "mine": s.signature.has(key),
+	return {"heat": DEBATE_FAN_HEAT * reach * room_heat, "lean": DEBATE_FAN_LEAN * reach * sign * room_lean, "mine": promised_cause(s, key),
 		"owner": top, "shift": preview_shift(s, {d.axis: sign * 4})[0], "side": by_id(AXES, d.axis).left if side == "L" else by_id(AXES, d.axis).right}
 
 ## A major debate is one the whole country is watching: your exact words get
@@ -503,24 +506,6 @@ func act_speak(s: Dictionary, id: String, side: String, line_index: int) -> Dict
 		"text": "You spoke on %s, for %s.%s" % [d.title.to_lower(), pv.side.to_lower(), helps],
 		"before": perceived_before, "after": player_party(s).perceived.duplicate(),
 		"flips": s.flips.slice(flips_before), "changes": group_changes(s, before)}
-
-## Make a side you have spoken for one of your two causes.
-func claim_block(s: Dictionary, axis: String, side: String) -> String:
-	var key = side_key(axis, side)
-	if s.signature.has(key): return "It's already one of your causes."
-	if not s.spoke.has(key): return "Speak for it in a debate first."
-	if s.signature.size() >= C.maxSignatureIssues: return "You already have %d causes. Drop one first." % int(C.maxSignatureIssues)
-	return ""
-
-func act_claim(s: Dictionary, axis: String, side: String) -> Dictionary:
-	var block = claim_block(s, axis, side)
-	if block: return {"ok": false, "text": block}
-	var key = side_key(axis, side)
-	s.signature.append(key)
-	add_ownership(s, "player", key, 0.12)
-	var text = "%s is now one of your causes. Every time you speak for it, your claim grows." % side_label(key)
-	_log(s, "action", text)
-	return {"ok": true, "text": text}
 
 ## Taken seriously moves a little each month toward what your support, your name and
 ## your party machine are worth (CONFIG.serious).

@@ -10,7 +10,7 @@
 ## change the game state, one Dictionary `s`; saving is JSON.stringify(s).
 extends Node
 
-const SAVE_VERSION := 57
+const SAVE_VERSION := 58
 
 # ---------- Content (from data/content.json) ----------
 var C: Dictionary            # CONFIG
@@ -88,6 +88,23 @@ static func by_id(list: Array, id) -> Variant:
 	for x in list:
 		if x.id == id: return x
 	return null
+
+## Your causes are your open big promises: is this side (axis:L/R) one of them?
+## (Causes you claimed separately were removed in December 2026; promises took their place.)
+func promised_cause(s: Dictionary, key: String) -> bool:
+	for pl in s.get("pledges", []):
+		if pl.status != "open": continue
+		var pd = by_id(PLEDGES, pl.id)
+		if pd == null or pd.size != "big": continue
+		var axis = ""
+		if pd.has("law"):
+			var lw = by_id(LAWS, pd.law)
+			if lw: axis = lw.axis
+		else:
+			var t = by_id(TOPICS, pd.topic)
+			if t: axis = t.axis
+		if axis != "" and side_key(axis, pd.side) == key: return true
+	return false
 
 func player_party(s: Dictionary) -> Dictionary:
 	for p in s.parties:
