@@ -349,13 +349,13 @@ func isolation(s: Dictionary, p: Dictionary) -> float:
 	var n = 0
 	for q in s.parties:
 		if q.id == p.id: continue
-		tot += policy_relation(p, q); n += 1
+		tot += policy_relation(p, q, s); n += 1
 	return clampf2(-(tot / maxf(1, n)) / 30.0, 0, 1)
 
 ## What two parties' positions alone earn them, plus the pull between two outcasts.
 func pair_base(s: Dictionary, a: Dictionary, b: Dictionary) -> float:
 	var rc: Dictionary = C.get("relations", {})
-	return float(rc.get("base", 0)) + policy_relation(a, b) + float(rc.get("isolated", 25)) * isolation(s, a) * isolation(s, b)
+	return float(rc.get("base", 0)) + policy_relation(a, b, s) + float(rc.get("isolated", 25)) * isolation(s, a) * isolation(s, b)
 
 ## The two parties leading the polls: everyone's main rivals, slower to make up with.
 func frontrunners(s: Dictionary) -> Array:
@@ -433,11 +433,43 @@ func new_pair_relations(s: Dictionary) -> void:
 		var ids: Array = h.get("parties", [])
 		if ids.size() == 2: change_pair(s, ids[0], ids[1], float(h.get("amt", -20)), String(h.get("why", "")))
 
-## How two parties feel about each other from their positions alone, -40..40.
-func policy_relation(a: Dictionary, b: Dictionary) -> float:
+## How two parties feel about each other from their positions alone, -40..40. A gap
+## counts by how much the two care about that issue (issue_care): a farmers' party
+## will trade foreign policy for farm money.
+func policy_relation(a: Dictionary, b: Dictionary, s = null) -> float:
+	var ca: Dictionary = issue_care(s, a)
+	var cb: Dictionary = issue_care(s, b)
 	var dist = 0.0
-	for ax in AXES: dist += absf(float(a.perceived[ax.id]) - float(b.perceived[ax.id]))
+	for ax in AXES: dist += absf(float(a.perceived[ax.id]) - float(b.perceived[ax.id])) * (float(ca[ax.id]) + float(cb[ax.id])) / 2.0
 	return clampf2(40.0 - dist / AXES.size() * 1.1, -40, 40)
+
+## How much a party cares about each issue, averaging 1 (CONFIG.relations careFloor,
+## careOwned): the issues it owns (and, for you, your causes) count most, a strong
+## position more than a mild one, the rest barely.
+func issue_care(s, p: Dictionary) -> Dictionary:
+	var rc: Dictionary = C.get("relations", {})
+	var w = {}
+	var tot = 0.0
+	for ax in AXES:
+		var pos: float = float(p.manifesto[ax.id])
+		var key: String = side_key(ax.id, "L" if pos < 0 else "R")
+		var own: float = ownership_of(s, p.id, key) if s != null and s.has("ownership") else 0.0
+		var cause: float = 1.0 if (s != null and p.get("isPlayer", false) and s.get("signature", []).has(key)) else 0.0
+		var v: float = float(rc.get("careFloor", 0.3)) + absf(pos) / 60.0 + minf(1.0, own * 3.0 + cause) * float(rc.get("careOwned", 1.5))
+		w[ax.id] = v
+		tot += v
+	for k in w: w[k] = float(w[k]) * AXES.size() / maxf(0.01, tot)
+	return w
+
+## The parties both a and b count as enemies (CONFIG.relations.enemyLine, the coalition
+## talks' line): a common enemy draws them together.
+func common_enemies(s: Dictionary, a: String, b: String) -> Array:
+	var line: float = float(COALITION.get("STANCE", {}).get("enemy", -20))
+	var out = []
+	for p in s.parties:
+		if p.id == a or p.id == b: continue
+		if party_relation(s, a, p.id) <= line and party_relation(s, b, p.id) <= line: out.append(p.id)
+	return out
 
 ## The everyday relationship (it fades back toward the base) plus scars (they don't).
 func relation(s: Dictionary, pid: String) -> float:
@@ -487,6 +519,46 @@ func relations_monthly(s: Dictionary) -> void:
 		if pa == null or pb == null: continue
 		var st: Dictionary = s.pairRel[k]
 		st.fade = float(st.fade) + (pair_base(s, pa, pb) - float(st.fade)) * _settle(s, ids[0], ids[1])
+	_common_enemies_monthly(s)
+
+## Every month, two parties with a common enemy warm to each other a little (CONFIG.relations
+## commonEnemy, per enemy, two at most): it lasts while the enmity does, then fades. When
+## everyone hates the leader in the polls, the others close ranks; when you and a party both
+## fight the government, you drift together.
+func _common_enemies_monthly(s: Dictionary) -> void:
+	var k: float = float(C.get("relations", {}).get("commonEnemy", 2))
+	if k <= 0: return
+	var ids: Array = s.parties.map(func(p): return p.id)
+	var nudges = []
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var shared: Array = common_enemies(s, ids[i], ids[j])
+			if shared.size(): nudges.append([ids[i], ids[j], shared])
+	if not s.has("pairRel"): s.pairRel = {}
+	if not s.has("commonEnemy"): s.commonEnemy = {}
+	for n in nudges:   # all at once, so the order of the pairs doesn't matter
+		var a: String = n[0]
+		var b: String = n[1]
+		var d: float = k * mini(2, n[2].size())
+		var pa = party_of(s, a)
+		var pb = party_of(s, b)
+		if pa.isPlayer or pb.isPlayer:
+			var other: String = b if pa.isPlayer else a
+			s.relations[other] = clampf2(_rel_fading(s, other) + d, -100, 100)
+			var names: String = " and ".join(n[2].map(func(id): return party_of(s, id).short))
+			if String(s.commonEnemy.get(other, "")) != names:   # say so when it starts or changes
+				s.commonEnemy[other] = names
+				if not s.has("relationNotes"): s.relationNotes = {}
+				var notes: Array = s.relationNotes.get(other, [])
+				notes.append({"week": s.week, "text": "a common enemy: %s" % names, "delta": d})
+				s.relationNotes[other] = notes.slice(-6)
+		else:
+			var key: String = _pair_key(a, b)
+			var st: Dictionary = s.pairRel.get(key, {"fade": pair_base(s, pa, pb), "scar": 0.0, "notes": []})
+			st.fade = clampf2(float(st.fade) + d, -100, 100)
+			s.pairRel[key] = st
+	for other in s.commonEnemy.keys():   # forget the ones that ended
+		if not nudges.any(func(n): return (n[0] == other or n[1] == other) and (party_of(s, n[0]).isPlayer or party_of(s, n[1]).isPlayer)): s.commonEnemy.erase(other)
 
 ## Reach out to a party (one action): a call, a dinner, a kind word in public. It heals old
 ## wounds first, then warms things; a party that sees you as its main threat warms less,

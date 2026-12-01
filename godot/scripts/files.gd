@@ -1156,7 +1156,9 @@ func _country() -> void:
 		if not p.isPlayer:
 			var rel: float = G.relation(S, p.id)
 			var scar: float = G.relation_scar(S, p.id)
-			_add(Look.dlabel("Relations with you: %s (%+d)%s" % [G.relation_word(rel), Game.jround(rel), (" · old wounds %d" % Game.jround(scar)) if scar <= -1 else ""], "body_bold", 13, Look.GOOD_HI if rel >= 15 else (Look.RED_HI if rel <= -15 else Look.TXT)), pc)
+			var rl = _add(Look.dlabel("Relations with you: %s (%+d)%s%s" % [G.relation_word(rel), Game.jround(rel), (" · old wounds %d" % Game.jround(scar)) if scar <= -1 else "", _common_note(p.id)], "body_bold", 13, Look.GOOD_HI if rel >= 15 else (Look.RED_HI if rel <= -15 else Look.TXT)), pc)
+			rl.tooltip_text = _relation_tip(p)
+			rl.mouse_filter = Control.MOUSE_FILTER_STOP
 			var notes: Array = S.get("relationNotes", {}).get(p.id, [])
 			if notes.size(): _p(" · ".join(notes.slice(-3).map(func(n): return "%s (%+d)" % [n.text, Game.jround(n.delta)])), pc, Look.DIM, 12)
 	# the small parties: fixed support, no campaign, no seats under the threshold
@@ -1381,6 +1383,27 @@ func _media_row(to: Control, row: Dictionary, blocked: bool) -> void:
 	to.add_child(panel)
 
 # ---------- Polls ----------
+## " · common enemy: NUP" while you and this party share one.
+func _common_note(pid: String) -> String:
+	var ce: Array = G.common_enemies(S, "player", pid)
+	return (" · common enemy: " + " and ".join(ce.map(func(id): return G.party_of(S, id).short))) if ce.size() else ""
+
+## Why a party feels as it does about you, on hover: what it cares about and how far apart
+## you are on it, a common enemy, and how coalitions treat an enemy.
+func _relation_tip(p: Dictionary) -> String:
+	var me: Dictionary = G.player_party(S)
+	var care: Dictionary = G.issue_care(S, p)
+	var axes: Array = Game.ssort(G.AXES.duplicate(), func(a, b): return float(care[b.id]) - float(care[a.id]))
+	var parts = []
+	for ax in axes.slice(0, 3):
+		var gap: float = absf(float(p.perceived[ax.id]) - float(me.perceived[ax.id]))
+		parts.append("%s (%s)" % [String(ax.issue).to_lower(), "you agree" if gap < 30 else ("you differ" if gap < 70 else "far apart")])
+	var out: String = "What %s cares about most: %s. Gaps on these count most; on the rest, little." % [p.short, ", ".join(parts)]
+	var ce: Array = G.common_enemies(S, "player", p.id)
+	if ce.size(): out += "\nA common enemy (%s) draws you together a little every month, as long as it lasts." % " and ".join(ce.map(func(id): return G.party_of(S, id).short))
+	out += "\nAt %d or worse, a party won't govern with you." % int(G.COALITION.get("STANCE", {}).get("enemy", -20))
+	return out
+
 static func funds_word(m: float) -> String:
 	if m >= 30: return "Flush"
 	if m >= 12: return "Comfortable"
@@ -1444,7 +1467,9 @@ func _polls() -> void:
 		if not p.isPlayer:   # how they feel about you, and the last thing that moved it
 			var rel: float = G.relation(S, p.id)
 			var notes: Array = S.get("relationNotes", {}).get(p.id, [])
-			_add(Look.dlabel("Relations with you: %s (%+d)%s" % [G.relation_word(rel), Game.jround(rel), (" · last: " + String(notes[-1].text)) if notes.size() else ""], "body_bold", 12, Look.GOOD_HI if rel >= 15 else (Look.RED_HI if rel <= -15 else Look.TXT), true), c)
+			var rl2 = _add(Look.dlabel("Relations with you: %s (%+d)%s%s" % [G.relation_word(rel), Game.jround(rel), (" · last: " + String(notes[-1].text)) if notes.size() else "", _common_note(p.id)], "body_bold", 12, Look.GOOD_HI if rel >= 15 else (Look.RED_HI if rel <= -15 else Look.TXT), true), c)
+			rl2.tooltip_text = _relation_tip(p)
+			rl2.mouse_filter = Control.MOUSE_FILTER_STOP
 		# bad blood between rivals, and why
 		if not p.isPlayer:
 			var grudges = []

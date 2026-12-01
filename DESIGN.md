@@ -564,6 +564,13 @@ See the file table in [README.md](README.md). *History:* the browser prototype s
 
 ## 11. Directions decided (November 2026), not built yet
 
+### Why parties warm to each other (decided December 2026)
+
+The designer: parties with very different views do form coalitions, and relations should reflect that. Before, a party's base mood toward another was their distance averaged over all seven issues, and everything else faded back to it, so a far-apart party could never be won over. Two changes (of eight reasons discussed; the designer chose these two):
+
+- **What they care about.** The distance counts each issue by how much the two parties care about it (issue_care): a little for every issue (CONFIG.relations.careFloor), more for a strong position, much more for an issue the party owns (careOwned; yours: also your causes). The CLF can live with a nationalist who is generous on welfare. The Parties file shows, on hover, what each party cares about most and how far apart you are on it.
+- **A common enemy.** Every month, two parties that both count a third as an enemy (the coalition talks' line, −20) warm to each other by commonEnemy (2) per enemy, two at most; it lasts while the enmity does and fades after (steady state about +18 between the leading parties, +8 for the rest). When everyone hates the leader in the polls, the others close ranks; when you and a party both fight the government, you drift together. The Parties file says "common enemy: NUP" while it lasts.
+
 ### Warned before you're shut out (built November 2026, revised December 2026)
 
 The designer: players shouldn't be surprised at being pushed out of the coalition talks. If every party in parliament counts you as an enemy (relation −20 or worse, the talks' own line), an event comes, once in each window and only while it is true (data/coalition.json ISOLATION):

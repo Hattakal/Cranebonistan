@@ -14,6 +14,8 @@ const STYLES := {
 	"populist": {"m": {"nation": 0, "system": 0, "society": 3, "order": 1, "economy": 1, "welfare": 1, "foreign": 1}, "tone": "fiery"},
 	"centrist": {"m": {"nation": 2, "system": 3, "society": 2, "order": 2, "economy": 2, "welfare": 2, "foreign": 2}, "tone": "statesman"},
 	"left": {"m": {"nation": 3, "system": 1, "society": 1, "order": 3, "economy": 0, "welfare": 0, "foreign": 3}, "tone": "folksy"},
+	# a leftist, multicultural populist: the state, welfare, open borders and the system torn down (Alinni's APV is the natural partner)
+	"leftpop": {"m": {"nation": 3, "system": 0, "society": 1, "order": 2, "economy": 0, "welfare": 0, "foreign": 3}, "tone": "fiery"},
 	"provocative": {"m": {"nation": 0, "system": 0, "society": 3, "order": 1, "economy": 1, "welfare": 1, "foreign": 1}, "tone": "provocative"},
 	"timed": {"m": {"nation": 0, "system": 0, "society": 3, "order": 1, "economy": 1, "welfare": 1, "foreign": 1}, "tone": "fiery", "timed": true},
 	"hopeful": {"m": {"nation": 2, "system": 1, "society": 1, "order": 2, "economy": 1, "welfare": 1, "foreign": 2}, "tone": "hopeful"},
@@ -354,6 +356,9 @@ func _init() -> void:
 	if ST.has("oracle"): print("SWAPS %s seed %d gaffes dodged %d, viral swaps %d" % [style, seed_n, swaps.gaffe, swaps.viral])
 	print("EXTRA %s seed %d | Alinni vote %.1f%% | relations: %s | pacts %d (all: %d) | dirty money taken %d, leaked %s | dug %d, released %d" % [style, seed_n, alv / maxf(1, alt) * 100, ", ".join(rels), pacts_made, s.get("pacts", []).size() / 2,
 		dirty_taken, "%d (any scandal leaked: %d)" % [s.get("secrets", []).filter(func(x): return x.get("kind", "") == "money" and x.get("leaked", false)).size(), s.get("secrets", []).filter(func(x): return x.get("leaked", false)).size()], dug, released])
+	var co = r.get("coalition", {})
+	var gov = co.get("government") if typeof(co) == TYPE_DICTIONARY else null
+	print("GOV %s seed %d | stances to you: %s | government: %s" % [style, seed_n, ", ".join(G.rivals(s).map(func(p): return "%s %s" % [p.short, G.party_stance(s, "player", p.id)])), ("+".join(gov.members) if gov else "none")])
 	print("RESULT %s seed %d %s: you %.1f%% of the vote, %d of %d seats, rank %d%s | by year %s | gaffes %d viral %d | charisma %d | trust %d" % [style, seed_n, ",".join(off.keys()),
 		r.votes.player * 100, r.seats.national.player, int(G.C.seats), r.ranking.find("player") + 1, " MAJORITY" if r.majority else "", " ".join(track), s.record.gaffes, s.record.memes, int(G.player_party(s).charisma), int(s.trust)])
 	quit()
