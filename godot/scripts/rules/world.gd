@@ -477,7 +477,9 @@ func act_speak(s: Dictionary, id: String, side: String, line_index: int) -> Dict
 	var other_key = side_key(d.axis, "R" if side == "L" else "L")
 	for rp in rivals(s):
 		if ownership_of(s, rp.id, other_key) > 0.05: change_relation(s, rp.id, -3 if major else -1.5, "you attacked their line on %s" % by_id(AXES, d.axis).issue.to_lower())
-		elif ownership_of(s, rp.id, key) > 0.05: change_relation(s, rp.id, 1.5 if major else 0.75, "you backed their line on %s" % by_id(AXES, d.axis).issue.to_lower())
+		elif ownership_of(s, rp.id, key) > 0.05:   # the more it's their cause, the more they appreciate it
+			var own: float = ownership_of(s, rp.id, key)
+			change_relation(s, rp.id, (1.5 if major else 0.75) * (1.0 + float(C.get("relations", {}).get("backOwned", 4)) * minf(1.0, own)), "you backed their line on %s" % by_id(AXES, d.axis).issue.to_lower())
 	s.spoke[key] = s.week
 	figures_heard(s, d.axis, side)
 	if d.id.begins_with("issue:"): heard_locally(s, d.id.trim_prefix("issue:"))   # a local story: its province hears you

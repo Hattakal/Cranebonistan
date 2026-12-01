@@ -355,7 +355,13 @@ func isolation(s: Dictionary, p: Dictionary) -> float:
 ## What two parties' positions alone earn them, plus the pull between two outcasts.
 func pair_base(s: Dictionary, a: Dictionary, b: Dictionary) -> float:
 	var rc: Dictionary = C.get("relations", {})
-	return float(rc.get("base", 0)) + policy_relation(a, b, s) + float(rc.get("isolated", 25)) * isolation(s, a) * isolation(s, b)
+	var rivalry = 0.0   # the two parties leading the polls resent each other (not partners in government)
+	var top: Array = frontrunners(s)
+	if top.has(a.id) and top.has(b.id) and not (_in_government(a) and _in_government(b)): rivalry = float(rc.get("frontrunners", 15))
+	return float(rc.get("base", 0)) + policy_relation(a, b, s) + float(rc.get("isolated", 25)) * isolation(s, a) * isolation(s, b) - rivalry
+
+func _in_government(p: Dictionary) -> bool:
+	return p.get("ruling", false) or p.get("partner", false)
 
 ## The two parties leading the polls: everyone's main rivals, slower to make up with.
 func frontrunners(s: Dictionary) -> Array:
@@ -433,15 +439,25 @@ func new_pair_relations(s: Dictionary) -> void:
 		var ids: Array = h.get("parties", [])
 		if ids.size() == 2: change_pair(s, ids[0], ids[1], float(h.get("amt", -20)), String(h.get("why", "")))
 
-## How two parties feel about each other from their positions alone, -40..40. A gap
-## counts by how much the two care about that issue (issue_care): a farmers' party
-## will trade foreign policy for farm money.
+## How two parties feel about each other from their positions alone. Only each party's
+## two most important issues count (core_issues): parties don't like each other much,
+## but they only hate a party that stands against what they care about most
+## (CONFIG.relations corePer, coreMax, coreMin). A farmers' party will trade foreign
+## policy for farm money.
 func policy_relation(a: Dictionary, b: Dictionary, s = null) -> float:
-	var ca: Dictionary = issue_care(s, a)
-	var cb: Dictionary = issue_care(s, b)
-	var dist = 0.0
-	for ax in AXES: dist += absf(float(a.perceived[ax.id]) - float(b.perceived[ax.id])) * (float(ca[ax.id]) + float(cb[ax.id])) / 2.0
-	return clampf2(40.0 - dist / AXES.size() * 1.1, -40, 40)
+	var rc: Dictionary = C.get("relations", {})
+	var gaps = []
+	for pair in [[a, b], [b, a]]:   # each side judges the other on its own two issues
+		for ax_id in core_issues(s, pair[0]): gaps.append(absf(float(pair[0].perceived[ax_id]) - float(pair[1].perceived[ax_id])))
+	var g: float = 0.0
+	for x in gaps: g += x
+	g /= maxf(1, gaps.size())
+	return clampf2(float(rc.get("coreMax", 10)) - g * float(rc.get("corePer", 0.3)), float(rc.get("coreMin", -30)), float(rc.get("coreMax", 10)))
+
+## A party's two most important issues: the ones it cares most about (issue_care).
+func core_issues(s, p: Dictionary) -> Array:
+	var care: Dictionary = issue_care(s, p)
+	return ssort(AXES.map(func(ax): return ax.id), func(x, y): return float(care[y]) - float(care[x])).slice(0, 2)
 
 ## How much a party cares about each issue, averaging 1 (CONFIG.relations careFloor,
 ## careOwned): the issues it owns (and, for you, your causes) count most, a strong

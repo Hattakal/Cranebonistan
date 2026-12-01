@@ -1392,13 +1392,13 @@ func _common_note(pid: String) -> String:
 ## you are on it, a common enemy, and how coalitions treat an enemy.
 func _relation_tip(p: Dictionary) -> String:
 	var me: Dictionary = G.player_party(S)
-	var care: Dictionary = G.issue_care(S, p)
-	var axes: Array = Game.ssort(G.AXES.duplicate(), func(a, b): return float(care[b.id]) - float(care[a.id]))
 	var parts = []
-	for ax in axes.slice(0, 3):
-		var gap: float = absf(float(p.perceived[ax.id]) - float(me.perceived[ax.id]))
-		parts.append("%s (%s)" % [String(ax.issue).to_lower(), "you agree" if gap < 30 else ("you differ" if gap < 70 else "far apart")])
-	var out: String = "What %s cares about most: %s. Gaps on these count most; on the rest, little." % [p.short, ", ".join(parts)]
+	for ax_id in G.core_issues(S, p):
+		var ax: Dictionary = Game.by_id(G.AXES, ax_id)
+		var gap: float = absf(float(p.perceived[ax_id]) - float(me.perceived[ax_id]))
+		parts.append("%s (%s)" % [String(ax.issue).to_lower(), "you agree" if gap < 30 else ("you differ" if gap < 70 else "you stand against them")])
+	var out: String = "%s's two most important issues: %s. Only these decide what your positions alone earn you with them; on the rest they don't mind. Attacks, digging and leaks add to it, and favours heal it." % [p.short, ", ".join(parts)]
+	if G.frontrunners(S).has("player") and G.frontrunners(S).has(p.id): out += "\nYou are the two parties leading the polls: that alone makes you rivals."
 	var ce: Array = G.common_enemies(S, "player", p.id)
 	if ce.size(): out += "\nA common enemy (%s) draws you together a little every month, as long as it lasts." % " and ".join(ce.map(func(id): return G.party_of(S, id).short))
 	out += "\nAt %d or worse, a party won't govern with you." % int(G.COALITION.get("STANCE", {}).get("enemy", -20))
