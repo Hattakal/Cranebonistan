@@ -358,6 +358,9 @@ func _init() -> void:
 		dirty_taken, "%d (any scandal leaked: %d)" % [s.get("secrets", []).filter(func(x): return x.get("kind", "") == "money" and x.get("leaked", false)).size(), s.get("secrets", []).filter(func(x): return x.get("leaked", false)).size()], dug, released])
 	var co = r.get("coalition", {})
 	var gov = co.get("government") if typeof(co) == TYPE_DICTIONARY else null
+	for p in G.rivals(s):   # what moved each relation: its base now, and its last notes
+		var ns: Array = s.get("relationNotes", {}).get(p.id, [])
+		print("REL %s seed %d | %s base %d now %d scar %d | %s" % [style, seed_n, p.short, int(G.relation_base(s, p.id)), int(G.relation(s, p.id)), int(G.relation_scar(s, p.id)), "; ".join(ns.map(func(n): return "m%d %s %+d" % [int(n.week) / 4, n.text, int(n.delta)]))])
 	print("GOV %s seed %d | stances to you: %s | government: %s" % [style, seed_n, ", ".join(G.rivals(s).map(func(p): return "%s %s" % [p.short, G.party_stance(s, "player", p.id)])), ("+".join(gov.members) if gov else "none")])
 	print("RESULT %s seed %d %s: you %.1f%% of the vote, %d of %d seats, rank %d%s | by year %s | gaffes %d viral %d | charisma %d | trust %d" % [style, seed_n, ",".join(off.keys()),
 		r.votes.player * 100, r.seats.national.player, int(G.C.seats), r.ranking.find("player") + 1, " MAJORITY" if r.majority else "", " ".join(track), s.record.gaffes, s.record.memes, int(G.player_party(s).charisma), int(s.trust)])
