@@ -33,10 +33,37 @@ func isolation_monthly(s: Dictionary) -> void:
 		s.flags["isolation:%d" % i] = s.week
 		var closest: Dictionary = ssort(others, func(a, b): return relation(s, b.id) - relation(s, a.id))[0]
 		var top: Dictionary = ssort(others, func(a, b): return float(s.lastSupport.get(b.id, 0)) - float(s.lastSupport.get(a.id, 0)))[0]
-		var fill = {"closest": closest.short, "closest_leader": closest.leader, "closest_id": closest.id, "top": top.short, "top_leader": top.leader}
+		var ax_gap: Dictionary = _widest_gap(s, closest)
+		var standing: Array = ssort(others, func(a, b): return relation(s, b.id) - relation(s, a.id)).map(func(p): return "%s %s (%d)" % [p.short, relation_word(relation(s, p.id)).to_lower(), int(round(relation(s, p.id)))])
+		var fill = {"closest": closest.short, "closest_leader": closest.leader, "closest_id": closest.id, "top": top.short, "top_leader": top.leader,
+			"standing": ", ".join(standing), "enemy": int(_cset("STANCE", {}).get("enemy", -20)),
+			"gap_issue": String(ax_gap.ax.issue).to_lower() if ax_gap.has("ax") else "", "their_side": ax_gap.get("side", ""),
+			"gap_note": (" What divides you most is %s: they are on the %s side." % [String(ax_gap.ax.issue).to_lower(), ax_gap.side]) if ax_gap.has("ax") else ""}
 		var ev = _fill_all(iso.events[i].duplicate(true), fill)
+		for ch in ev.choices:   # meeting them halfway: your position on that issue moves toward theirs
+			var tp = ch.effects.get("towardParty")
+			if tp == null: continue
+			ch.effects.erase("towardParty")
+			if ax_gap.has("ax"):
+				ch.effects.shift = {ax_gap.ax.id: float(tp) * ax_gap.dir}
+				ch.note = "Moves you toward the %s side of %s." % [ax_gap.side, String(ax_gap.ax.issue).to_lower()]
+			elif ch.has("labelNoGap"): ch.label = ch.labelNoGap
+			ch.erase("labelNoGap")
 		s.queue.append({"type": "event", "id": ev.id, "event": ev})
 		return
+
+## The issue where you and a party differ most (more than 25 apart): {ax, dir (which way
+## you would move toward them), side (their side's name)}; empty if you are close everywhere.
+func _widest_gap(s: Dictionary, p: Dictionary) -> Dictionary:
+	var me: Dictionary = player_party(s)
+	var best = {}
+	var widest = 25.0
+	for ax in AXES:
+		var d: float = float(p.manifesto[ax.id]) - float(me.perceived[ax.id])
+		if absf(d) > widest:
+			widest = absf(d)
+			best = {"ax": ax, "dir": signf(d), "side": String(ax.left if p.manifesto[ax.id] < 0 else ax.right).to_lower()}
+	return best
 
 ## Fills {placeholders} in every string of a dictionary or list, keys included.
 func _fill_all(v, fill: Dictionary):

@@ -169,7 +169,7 @@
  },
  "LINES_PER_MINISTRY": 3,
  "ISOLATION": {
-  "_note": "A warning before the election when every party in parliament counts you as an enemy (relation at or below STANCE.enemy), so that being shut out of the coalition talks doesn't come as a surprise. months: the windows [from, to] (months since the start) in which each event in 'events' may fire, once each, only while it is true. Fill-ins: {closest} {closest_leader} {closest_id} (the party least hostile to you), {top} {top_leader} (the party leading the polls). Effects as in events, plus relations: {party id or \"*\" for all: change}.",
+  "_note": "Warnings before the election when every party in parliament counts you as an enemy (relation at or below STANCE.enemy), so that being shut out of the coalition talks doesn't come as a surprise. months: the windows [from, to] (months since the start) in which each event in 'events' may fire, once each, only while it is true. Fill-ins: {closest} {closest_leader} {closest_id} (the party least hostile to you), {top} (the party leading the polls), {standing} (every party and how it feels about you), {enemy} (the line), {gap_issue} and {their_side} (the issue where you and {closest} differ most, and their side of it), {gap_note} (a sentence naming it, or nothing). Effects as in events, plus relations: {party id or \"*\": change}, and towardParty: how far your position on {gap_issue} moves toward {closest}'s side (if you differ by more than 25; otherwise the choice uses labelNoGap and moves nothing).",
   "months": [
    [
     18,
@@ -184,12 +184,34 @@
    {
     "id": "isolated_1",
     "kind": "warning",
-    "title": "Nobody to govern with",
-    "text": "Margaret Perkins has left a sheet of paper on your desk: every party in parliament, and a line through each one. \"If we came first tomorrow, we'd still sit in opposition. They'd all rather govern with each other than with us.\" Coalitions are made after the election, and a party that counts you as an enemy won't sit at the table. The {closest} is the least cold of them.",
+    "title": "The coalition arithmetic",
+    "text": "Carlos has pinned the sums to the wall: if the election were tomorrow, no party in parliament would govern with you. A party that counts you as an enemy ({enemy} or worse) won't even sit at the table, however well you do. Where they stand today: {standing}. You can reach out to a party from the Parties file, each once every six months, and standing up for a party's causes in debates warms it too. Carlos says there's plenty of time. Margaret has started a list.",
     "choices": [
      {
-      "label": "Reach out to the {closest}",
+      "label": "Call {closest_leader} today",
       "effects": {
+       "relations": {
+        "{closest_id}": 10
+       }
+      }
+     },
+     {
+      "label": "Noted",
+      "effects": {}
+     }
+    ]
+   },
+   {
+    "id": "isolated_2",
+    "kind": "warning",
+    "title": "Nobody to govern with",
+    "text": "Margaret Perkins has left a sheet of paper on your desk: every party in parliament, and a line through each one. \"If we came first tomorrow, we'd still sit in opposition. They'd all rather govern with each other than with us.\" The {closest} is the least cold of them.{gap_note}",
+    "choices": [
+     {
+      "label": "Meet the {closest} halfway on {gap_issue}",
+      "labelNoGap": "Reach out to the {closest}",
+      "effects": {
+       "towardParty": 15,
        "relations": {
         "{closest_id}": 15
        },
@@ -207,7 +229,7 @@
       "lines": [
        {
         "tone": "statesman",
-        "text": "We disagree with the {closest} on plenty. We agree that this country needs a government that works. Let's start there."
+        "text": "We disagree with the {closest} on plenty. On {gap_issue}, they have a point, and I'll say so."
        },
        {
         "tone": "fiery",
@@ -267,102 +289,6 @@
      },
      {
       "label": "Put the sheet in a drawer",
-      "effects": {}
-     }
-    ]
-   },
-   {
-    "id": "isolated_2",
-    "kind": "warning",
-    "title": "The papers do the sums",
-    "text": "A year and a half before the election, the papers have started printing the arithmetic: whatever your result, the other parties together can outvote you, and every one of them has said it won't govern with you. The {top} calls a vote for you \"a vote for the opposition benches\". Carlos is calling it free publicity. Margaret isn't.",
-    "choices": [
-     {
-      "label": "Offer the {closest} talks, in public",
-      "effects": {
-       "relations": {
-        "{closest_id}": 20
-       },
-       "goodwill": [
-        {
-         "who": {
-          "lean": {
-           "system": "<-35"
-          }
-         },
-         "amt": -0.15
-        },
-        {
-         "who": {
-          "class": "middle"
-         },
-         "amt": 0.1
-        }
-       ]
-      },
-      "lines": [
-       {
-        "tone": "statesman",
-        "text": "I've written to {closest_leader} today. If the voters give us both a mandate, we owe them a government."
-       },
-       {
-        "tone": "fiery",
-        "text": "The {top} says a vote for us is wasted. Then let me make it count: {closest_leader}, my door is open."
-       },
-       {
-        "tone": "folksy",
-        "text": "Nobody wins a tug of war on their own. I've asked the {closest} to grab the rope."
-       },
-       {
-        "tone": "hopeful",
-        "text": "The country is tired of parties that only say no. Here's a yes: let's talk."
-       }
-      ]
-     },
-     {
-      "label": "Say a big enough win needs no partners",
-      "effects": {
-       "relations": {
-        "*": -5
-       },
-       "goodwill": [
-        {
-         "who": {
-          "lean": {
-           "system": "<-25"
-          }
-         },
-         "amt": 0.2
-        },
-        {
-         "who": {
-          "age": "61+"
-         },
-         "amt": -0.1
-        }
-       ]
-      },
-      "lines": [
-       {
-        "tone": "statesman",
-        "text": "We aren't asking anyone for permission. We are asking the voters for a majority."
-       },
-       {
-        "tone": "fiery",
-        "text": "They've done their sums. Here's mine: one hundred and fifty-one seats, and none of them theirs."
-       },
-       {
-        "tone": "folksy",
-        "text": "If the neighbours won't lend you a ladder, you build a taller one."
-       },
-       {
-        "tone": "hopeful",
-        "text": "Give us enough votes and the arithmetic changes. That's what elections are for."
-       }
-      ]
-     },
-     {
-      "label": "Change the subject",
       "effects": {}
      }
     ]

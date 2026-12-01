@@ -564,9 +564,14 @@ See the file table in [README.md](README.md). *History:* the browser prototype s
 
 ## 11. Directions decided (November 2026), not built yet
 
-### Warned before you're shut out (built November 2026)
+### Warned before you're shut out (built November 2026, revised December 2026)
 
-The designer: players shouldn't be surprised at being pushed out of the coalition talks. If every party in parliament counts you as an enemy (relation −20 or worse, the talks' own line), an event comes once in year two (months 18–26) and once in year three (months 30–38), only while it is true (data/coalition.json ISOLATION). Year two: Margaret's sheet of paper, every party crossed out ("If we came first tomorrow, we'd still sit in opposition"). Year three: the papers print the arithmetic, and the leading party calls a vote for you a vote for the opposition benches. Each offers reaching out to the least hostile party (warms it by 15, or 20 in year three; anti-system voters mind a little), wearing it as a badge (anti-system voters like it; every party cools by 5), or ignoring it. Events can now change relations ("relations": {party id or "*": change}), shown on the choice ("Warms NUP to you").
+The designer: players shouldn't be surprised at being pushed out of the coalition talks. If every party in parliament counts you as an enemy (relation −20 or worse, the talks' own line), an event comes, once in each window and only while it is true (data/coalition.json ISOLATION):
+
+- **Year two (months 18–26), "The coalition arithmetic":** a plain warning. It lists every party and how it feels about you (NUP bitter (−60)...), says where the line is, and points to the ways back (reaching out from the Parties file, standing up for a party's causes in debates). One option to call the least hostile party's leader now (+10), or "Noted".
+- **Year three (months 30–38), "Nobody to govern with":** Margaret's sheet of paper, every party crossed out. It names the least hostile party and the issue that divides you most. Meeting them halfway moves your position on that issue toward their side (15 points, if you are more than 25 apart; your manifesto doesn't move, so it can read as drifting) and warms them by 15; anti-system voters mind a little. Or wear it as a badge (anti-system voters like it; every party cools by 5), or put the sheet in a drawer.
+
+(First built with Margaret's sheet in year two and "the papers do the sums" in year three; the designer found the second flat, moved the sheet to year three with a real move toward the other party, and wanted year two as a simple warning.) Events can change relations ("relations": {party id or "*": change}), shown on the choice ("Warms NUP to you").
 
 ### Small parties and the 5% threshold (decided and built, November 2026)
 
