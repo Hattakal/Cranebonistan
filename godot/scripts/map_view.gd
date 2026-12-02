@@ -23,6 +23,7 @@ var hot = {}                  # foreign id -> bool (in conflict)
 var communities = {}          # city name -> level of your party's community
 var convoys: Array = []       # the campaign convoys this week: [{pos (map), color, short}], small cars
 var route_stops: Array = []   # the convoy: [{pos (map), n, done}], drawn as a numbered line
+var my_visits: Dictionary = {}   # province id -> how many times you've toured it: a tiny pennant each
 var rival_tags: Array = []    # rivals campaigning: [{district, short, color, fresh}], small tags on the vote map
 var pins: Array = []          # local stories and events: [{id, district, region, title}]; no district: the whole region
 var _pin_rects = {}           # story id -> Rect2 (screen)
@@ -350,6 +351,7 @@ func _draw() -> void:
 	_labels(s)
 	_route(s)
 	_convoy_cars(s)
+	_my_trace(s)
 	_rival_tags(s)
 	_pins(s)
 	if Settings.get_value("mapedge") == "fade": _fade_edges()
@@ -550,6 +552,32 @@ func _convoy_cars(s: float) -> void:
 		draw_rect(cabin, cv.color.lightened(0.25))
 		for x in [0.22, 0.78]:
 			draw_circle(c + Vector2(w * x, h * 1.02), h * 0.24, Look.N950)
+
+## Where you have been: under each province's name, a tiny pennant in your colour for every
+## visit (trips and convoy stops); after six, a number.
+func _my_trace(s: float) -> void:
+	var h = maxf(10.0, 20 * s)
+	var col: Color = Look.lit(party_color)
+	for d in districts:
+		var n: int = int(my_visits.get(d.id, 0))
+		if n <= 0: continue
+		var shown: int = mini(n, 6)
+		var gap: float = h * 0.62
+		var x0: float = -(shown - 1) * gap / 2.0
+		var base0: Vector2 = to_screen(Vector2(d.label[0], d.label[1] + 62))
+		for a in areas:   # keep clear of a region's name and its "You 9%"
+			if a.get("kind", "") != "region": continue
+			var rl: Vector2 = to_screen(Vector2(a.label[0], a.label[1]))
+			if absf(base0.x - rl.x) < 150 * maxf(s, 0.5) and base0.y > rl.y - 40 * maxf(s, 0.5) and base0.y < rl.y + 95 * maxf(s, 0.5): base0.y = rl.y + 95 * maxf(s, 0.5)
+		for i in shown:
+			var base = base0 + Vector2(x0 + i * gap, 0)
+			var top = base - Vector2(0, h)
+			draw_line(base, top, Color(Look.N950, 0.8), maxf(2.0, 3 * s), true)
+			draw_line(base, top, Color(Look.TXT, 0.85), maxf(1.0, 1.5 * s), true)
+			var flag = PackedVector2Array([top, top + Vector2(h * 0.55, h * 0.2), top + Vector2(0, h * 0.4)])
+			draw_polyline(PackedVector2Array([flag[0], flag[1], flag[2], flag[0]]), Color(Look.N950, 0.85), maxf(1.5, 2.5 * s), true)
+			draw_colored_polygon(flag, col)
+		if n > shown: _text(base0 + Vector2(x0 + shown * gap + h * 0.4, 0), "+%d" % (n - shown), Look.font("display_bold"), int(maxf(10, 14 * s)), col, Color(Look.N950, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
 
 ## Rival parties campaigning in a province lately: a small pennant in their colour, solid
 ## when they were there this month, faint the month after (the tooltip names them).

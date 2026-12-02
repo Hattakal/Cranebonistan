@@ -160,6 +160,22 @@ func _shot(args: Dictionary) -> void:
 	if args.has("raise"):
 		S.queue.clear()
 		_raise_sheet(G.raise_options(S)[int(args.raise)])
+	if args.has("visits"):   # --visits=1: a dozen provinces toured 1 to 7 times (the trace on the map)
+		S.queue.clear()
+		var i = 0
+		for d in G.DISTRICTS.slice(0, 14):
+			S.districts[d.id].visits = (i % 8) + 1
+			i += 1
+		render()
+	if args.has("callback"):   # --callback=cranbia_5: tour there until the people from last time turn up again
+		S.queue.clear()
+		var cb: Dictionary = {}
+		for k in 30:
+			S.districts[String(args.callback)].erase("callbackDone")
+			cb = G.tour(S, String(args.callback))
+			if String(cb.get("callback", "")) != "": break
+		_district_sheet(String(args.callback))
+		_tour_result(_sheet_layer.get_child(-1), cb)
 	if args.has("glow"):   # --glow=cranbia_5: the lamplight after a trip there, caught a moment in
 		S.queue.clear()
 		render()

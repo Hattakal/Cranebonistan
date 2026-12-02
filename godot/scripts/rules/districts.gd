@@ -256,7 +256,16 @@ func tour(s: Dictionary, id: String, mult := 1.0, rally := false) -> Dictionary:
 	var pool: Array = TOURS.get(kind, [])
 	if pool.size(): story = pick(s, pool)
 	var fill = {"leader": player_party(s).leader, "place": d.name, "town": town}
-	return {"ok": true, "text": text, "kind": kind, "place": d.name, "region": d.region, "before": before, "after": after, "rally": rally, "district": id,
+	# back where something happened: by chance, the same people turn up again (tours.json "back")
+	var callback = ""
+	var prev = st.get("story", {})
+	if typeof(prev) == TYPE_DICTIONARY and prev.has("id") and not st.get("callbackDone", false) and rand(s) < float(TOURS.get("CALLBACK_CHANCE", 0.4)):
+		for k2 in ["great", "good", "flat"]:
+			for x in TOURS.get(k2, []):
+				if String(x.get("id", "")) == String(prev.id) and x.has("back"): callback = String(x.back).format(fill)
+		if callback != "": st.callbackDone = true
+	if story.has("id") and not st.has("story"): st.story = {"id": story.id, "week": s.week}   # the first story here is the one people remember
+	return {"ok": true, "text": text, "kind": kind, "callback": callback, "place": d.name, "region": d.region, "before": before, "after": after, "rally": rally, "district": id,
 		"why": pw.why, "story": String(story.text).format(fill), "caption": String(story.caption).format(fill),
 		"vignette": _trip_vignette(s, d, fill)}
 

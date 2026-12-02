@@ -76,6 +76,10 @@ func _render_map() -> void:
 	_map.convoys = []
 	_map.pins = []
 	_map.rival_tags = []
+	_map.my_visits = {}
+	for d in G.DISTRICTS:
+		var nv: int = int(S.districts.get(d.id, {}).get("visits", 0))
+		if nv > 0: _map.my_visits[d.id] = nv
 	_map.communities = S.communities
 	_map.party_color = Color(G.player_party(S).color)
 	for f in G.FOREIGN:

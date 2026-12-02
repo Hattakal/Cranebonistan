@@ -1,43 +1,178 @@
 {
- "_note": "Short stories from the leader's monthly trip, picked by how well it went. {leader} is the leader, {place} the province, {town} its biggest town (or the province again). 'caption' goes under the photo. Pictures, when they exist: godot/assets/tours/<kind>.png (great, good, flat). Drafts: rewrite freely. VIGNETTES: a small aside on some trips (VIGNETTE_CHANCE of them), each at most once a game: 'regions' limits where it can happen; 'effects' are tiny: goodwill and aware (in that province), charisma (points), money (millions).",
+ "_note": "Short stories from the leader's monthly trip, picked by how well it went. 'id' names a story; 'back' is what happens when you return to a province where it happened (by chance, CALLBACK_CHANCE, once a province). {leader} is the leader, {place} the province, {town} its biggest town (or the province again). 'caption' goes under the photo. Pictures, when they exist: godot/assets/tours/<kind>.png (great, good, flat). Drafts: rewrite freely. VIGNETTES: a small aside on some trips (VIGNETTE_CHANCE of them), each at most once a game: 'regions' limits where it can happen; 'effects' are tiny: goodwill and aware (in that province), charisma (points), money (millions).",
  "great": [
-  {"text": "The hall in {town} held four hundred. Six hundred came. {leader} gave the second speech from the car park, standing on a bread crate the bakery next door lent for the evening, and the bakery has since put it in the window.", "caption": "The overflow crowd outside the hall in {town}."},
-  {"text": "A local radio phone-in was meant to last twenty minutes. It ran for two hours, and by the end callers were answering each other. The station manager asked if {leader} could come back in spring.", "caption": "{leader} in the studio in {town}, past the scheduled hour."},
-  {"text": "At the {town} market a fishmonger told {leader} that no politician had stopped at her stall in thirty years. {leader} bought two kilos of something nobody could identify and carried it for the rest of the walkabout. The photo was on every front page in {place}.", "caption": "Market day in {town}."},
-  {"text": "The mayor of {town}, who belongs to no party and says so often, introduced {leader} as 'the first one who asked us before telling us'. Nobody had briefed her to say it.", "caption": "On the town hall steps, {town}."},
-  {"text": "Schoolchildren in {town} had painted a banner with the party's name spelled wrong. {leader} insisted it stay up, and the misspelling is now on t-shirts across {place}.", "caption": "The banner, as painted."}
+  {
+   "id": "crate",
+   "text": "The hall in {town} held four hundred. Six hundred came. {leader} gave the second speech from the car park, standing on a bread crate the bakery next door lent for the evening, and the bakery has since put it in the window.",
+   "caption": "The overflow crowd outside the hall in {town}.",
+   "back": "The bread crate is still in the bakery window in {town}, now with a little card beside it. The baker had a pen ready for {leader} to sign it."
+  },
+  {
+   "id": "phonein",
+   "text": "A local radio phone-in was meant to last twenty minutes. It ran for two hours, and by the end callers were answering each other. The station manager asked if {leader} could come back in spring.",
+   "caption": "{leader} in the studio in {town}, past the scheduled hour.",
+   "back": "The station in {town} kept its word and booked {leader} for the spring. Three callers from last time rang in again, to carry on an argument from the first show."
+  },
+  {
+   "id": "fishmonger",
+   "text": "At the {town} market a fishmonger told {leader} that no politician had stopped at her stall in thirty years. {leader} bought two kilos of something nobody could identify and carried it for the rest of the walkabout. The photo was on every front page in {place}.",
+   "caption": "Market day in {town}.",
+   "back": "The fishmonger at the {town} market remembered {leader}, and the two kilos. This time she had wrapped something recognisable in advance, \"so you don't embarrass us again\"."
+  },
+  {
+   "id": "mayor",
+   "text": "The mayor of {town}, who belongs to no party and says so often, introduced {leader} as 'the first one who asked us before telling us'. Nobody had briefed her to say it.",
+   "caption": "On the town hall steps, {town}.",
+   "back": "The mayor of {town} came out to meet {leader} again, and again said she belonged to no party. She says it with less conviction now."
+  },
+  {
+   "id": "banner",
+   "text": "Schoolchildren in {town} had painted a banner with the party's name spelled wrong. {leader} insisted it stay up, and the misspelling is now on t-shirts across {place}.",
+   "caption": "The banner, as painted.",
+   "back": "The misspelt banner was up again in {town}, laminated this time. One of the children who painted it asked {leader} for a job, in about twelve years."
+  }
  ],
  "good": [
-  {"text": "Three town halls, a factory gate at six in the morning and a long lunch with the {town} chamber of commerce, who were polite and asked about rates. A solid week; the local paper called it 'businesslike'.", "caption": "The factory gate, {town}, before the shift."},
-  {"text": "{leader} walked the length of the high street in {town} and was stopped every few metres, mostly about the buses. The buses are not a national matter, but people noticed someone had listened.", "caption": "The high street in {town}."},
-  {"text": "A question from the floor in {town} about the price of bread went on longer than the answer. {leader} let it, which the room liked better than any answer.", "caption": "Questions from the floor, {town}."},
-  {"text": "The {place} farmers' union gave {leader} a tour of a dairy and a lecture on milk quotas. The quotas were not changed, but the union's newsletter was warm about the visit.", "caption": "At a dairy outside {town}."},
-  {"text": "A small crowd, a borrowed microphone and a dog that walked onto the stage in the middle of the speech. The dog got the bigger applause. Locals say it was the best evening the square had had in years.", "caption": "The square in {town}, and the dog."}
+  {
+   "id": "chamber",
+   "text": "Three town halls, a factory gate at six in the morning and a long lunch with the {town} chamber of commerce, who were polite and asked about rates. A solid week; the local paper called it 'businesslike'.",
+   "caption": "The factory gate, {town}, before the shift.",
+   "back": "The {town} chamber of commerce remembered the long lunch and booked a shorter one. They still asked about rates."
+  },
+  {
+   "id": "buses",
+   "text": "{leader} walked the length of the high street in {town} and was stopped every few metres, mostly about the buses. The buses are not a national matter, but people noticed someone had listened.",
+   "caption": "The high street in {town}.",
+   "back": "Someone in {town} had fixed the bus timetable since the last visit. Nobody could say who, but several people thanked {leader} for it anyway."
+  },
+  {
+   "id": "bread",
+   "text": "A question from the floor in {town} about the price of bread went on longer than the answer. {leader} let it, which the room liked better than any answer.",
+   "caption": "Questions from the floor, {town}.",
+   "back": "The man who asked about the price of bread in {town} was in the front row again, with a follow-up he had clearly been working on since."
+  },
+  {
+   "id": "dairy",
+   "text": "The {place} farmers' union gave {leader} a tour of a dairy and a lecture on milk quotas. The quotas were not changed, but the union's newsletter was warm about the visit.",
+   "caption": "At a dairy outside {town}.",
+   "back": "The {place} farmers' union gave {leader} the same tour of the same dairy. The quotas had not changed. The cow had."
+  },
+  {
+   "id": "dog",
+   "text": "A small crowd, a borrowed microphone and a dog that walked onto the stage in the middle of the speech. The dog got the bigger applause. Locals say it was the best evening the square had had in years.",
+   "caption": "The square in {town}, and the dog.",
+   "back": "The dog from the square in {town} was back, and walked onto the stage at the same point in the speech. Some people think it is part of the campaign now."
+  }
  ],
  "flat": [
-  {"text": "Half the chairs in the {town} community hall were empty, and the other half had come for the bingo that was meant to start afterwards. {leader} kept it short. The bingo ran late.", "caption": "The community hall, {town}."},
-  {"text": "It rained for the whole visit. The walkabout became a walk, and then a wait in a café where the owner had not heard of the party but was happy to sell coffee to it.", "caption": "Rain in {town}."},
-  {"text": "The local paper sent a trainee, who spelled {leader}'s name two different ways in the same article. The article was on page nine, under the tide tables.", "caption": "Page nine of the {place} paper."},
-  {"text": "{leader} arrived in {town} on the same day as a cattle auction. The auction won. A handful of people came by afterwards, mostly to ask whether the party had a position on cattle.", "caption": "Auction day in {town}."},
-  {"text": "A polite reception, a polite speech, polite applause. {place} has seen a lot of politicians. It will need to see this one again before it decides anything.", "caption": "A polite evening in {town}."}
+  {
+   "id": "bingo",
+   "text": "Half the chairs in the {town} community hall were empty, and the other half had come for the bingo that was meant to start afterwards. {leader} kept it short. The bingo ran late.",
+   "caption": "The community hall, {town}.",
+   "back": "The {town} community hall had moved the bingo to before the speech this time. Most people stayed for both."
+  },
+  {
+   "id": "cafe",
+   "text": "It rained for the whole visit. The walkabout became a walk, and then a wait in a café where the owner had not heard of the party but was happy to sell coffee to it.",
+   "caption": "Rain in {town}.",
+   "back": "The café owner in {town} had heard of the party now, and had put up a small sign saying so. It was sunny, which helped."
+  },
+  {
+   "id": "trainee",
+   "text": "The local paper sent a trainee, who spelled {leader}'s name two different ways in the same article. The article was on page nine, under the tide tables.",
+   "caption": "Page nine of the {place} paper.",
+   "back": "The trainee from the local paper in {town} has been promoted. {leader}'s name was spelled the same way twice, and the article reached page four."
+  },
+  {
+   "id": "cattle",
+   "text": "{leader} arrived in {town} on the same day as a cattle auction. The auction won. A handful of people came by afterwards, mostly to ask whether the party had a position on cattle.",
+   "caption": "Auction day in {town}.",
+   "back": "No cattle auction this time. Someone in {town} still asked about the party's position on cattle, and seemed to have been waiting since the last visit."
+  },
+  {
+   "id": "polite",
+   "text": "A polite reception, a polite speech, polite applause. {place} has seen a lot of politicians. It will need to see this one again before it decides anything.",
+   "caption": "A polite evening in {town}.",
+   "back": "{place} saw {leader} again, as it said it would need to. It was still polite. It was slightly warmer."
+  }
  ],
  "VIGNETTE_CHANCE": 0.25,
+ "CALLBACK_CHANCE": 0.4,
  "VIGNETTES": [
-  {"id": "honey", "text": "A beekeeper outside {town} pressed a jar of honey into {leader}'s hands and would not take money for it. It is on the office shelf now, next to a jar from the last party that came through.", "effects": {"goodwill": 0.02}},
-  {"id": "wrong_name", "text": "The breakfast host on {town}'s radio introduced {leader} by the name of another party's leader. Twice. The correction drew more listeners than the interview.", "effects": {"aware": 0.02}},
-  {"id": "dog", "text": "A dog followed the walkabout from the station to the town hall and sat in the front row for the speech. The photo of the dog did better online than the speech.", "effects": {"charisma": 1}},
-  {"id": "deficit", "text": "A boy of about ten asked {leader} what a deficit was. The answer took four minutes. He said thank you and asked if there would be cake."},
-  {"id": "heckler", "text": "An old man heckled every sentence of the speech in {town}, then shook {leader}'s hand at the door and said he would think about it.", "effects": {"goodwill": 0.01}},
-  {"id": "tractor", "regions": ["fauraifai"], "text": "The bus between two villages near {town} stopped running in March, so a farmer drove {leader} there in his tractor. He talked about the bus the whole way.", "effects": {"goodwill": 0.02}},
-  {"id": "heifer", "regions": ["erland", "fauraifai"], "text": "At the {town} cattle market {leader} was asked to judge the heifers, and picked the wrong one. The owner of the right one has not forgiven the party.", "effects": {"goodwill": -0.01}},
-  {"id": "fish_paper", "regions": ["yamlin"], "text": "A fishmonger in {town} wrapped {leader}'s order in yesterday's paper, the page with a story about the party on it. He said it was the best use he'd found for it."},
-  {"id": "menu", "regions": ["alinni"], "text": "A café in {town} wrote its menu out in both languages for the visit and asked {leader} to read the Alinnian side aloud. It went better than anyone expected.", "effects": {"goodwill": 0.02}},
-  {"id": "tram", "regions": ["cranbia"], "text": "The tram broke down between two stops, and {leader} walked the rest of the way with forty commuters, most of whom had views on the tram.", "effects": {"aware": 0.02}},
-  {"id": "cobbler", "text": "{leader}'s shoes did not survive the mud at the {town} fair. A cobbler fixed them in ten minutes and would not take money, only a promise about small-business rates.", "effects": {"goodwill": 0.01}},
-  {"id": "farmyard", "text": "The campaign bus took a wrong turn and arrived in {town} through a farmyard. The farmer waved. In {town} it is already a story people tell.", "effects": {"aware": 0.01}},
+  {
+   "id": "honey",
+   "text": "A beekeeper outside {town} pressed a jar of honey into {leader}'s hands and would not take money for it. It is on the office shelf now, next to a jar from the last party that came through.",
+   "effects": {"goodwill": 0.02}
+  },
+  {
+   "id": "wrong_name",
+   "text": "The breakfast host on {town}'s radio introduced {leader} by the name of another party's leader. Twice. The correction drew more listeners than the interview.",
+   "effects": {"aware": 0.02}
+  },
+  {
+   "id": "dog",
+   "text": "A dog followed the walkabout from the station to the town hall and sat in the front row for the speech. The photo of the dog did better online than the speech.",
+   "effects": {"charisma": 1}
+  },
+  {
+   "id": "deficit",
+   "text": "A boy of about ten asked {leader} what a deficit was. The answer took four minutes. He said thank you and asked if there would be cake."
+  },
+  {
+   "id": "heckler",
+   "text": "An old man heckled every sentence of the speech in {town}, then shook {leader}'s hand at the door and said he would think about it.",
+   "effects": {"goodwill": 0.01}
+  },
+  {
+   "id": "tractor",
+   "regions": ["fauraifai"],
+   "text": "The bus between two villages near {town} stopped running in March, so a farmer drove {leader} there in his tractor. He talked about the bus the whole way.",
+   "effects": {"goodwill": 0.02}
+  },
+  {
+   "id": "heifer",
+   "regions": ["erland", "fauraifai"],
+   "text": "At the {town} cattle market {leader} was asked to judge the heifers, and picked the wrong one. The owner of the right one has not forgiven the party.",
+   "effects": {"goodwill": -0.01}
+  },
+  {
+   "id": "fish_paper",
+   "regions": ["yamlin"],
+   "text": "A fishmonger in {town} wrapped {leader}'s order in yesterday's paper, the page with a story about the party on it. He said it was the best use he'd found for it."
+  },
+  {
+   "id": "menu",
+   "regions": ["alinni"],
+   "text": "A café in {town} wrote its menu out in both languages for the visit and asked {leader} to read the Alinnian side aloud. It went better than anyone expected.",
+   "effects": {"goodwill": 0.02}
+  },
+  {
+   "id": "tram",
+   "regions": ["cranbia"],
+   "text": "The tram broke down between two stops, and {leader} walked the rest of the way with forty commuters, most of whom had views on the tram.",
+   "effects": {"aware": 0.02}
+  },
+  {
+   "id": "cobbler",
+   "text": "{leader}'s shoes did not survive the mud at the {town} fair. A cobbler fixed them in ten minutes and would not take money, only a promise about small-business rates.",
+   "effects": {"goodwill": 0.01}
+  },
+  {
+   "id": "farmyard",
+   "text": "The campaign bus took a wrong turn and arrived in {town} through a farmyard. The farmer waved. In {town} it is already a story people tell.",
+   "effects": {"aware": 0.01}
+  },
   {"id": "hotel", "text": "The hotel in {town} charged the party twice for every room. The refund will take six to eight weeks.", "effects": {"money": -0.05}},
   {"id": "moustache", "text": "Someone in {town} had drawn a moustache on {leader}'s poster. It was, everyone agreed, a good moustache."},
-  {"id": "banner", "text": "{leader} spoke in a hall where a rival party had held a rally the night before. Their banner was still up behind the stage; nobody could find a ladder.", "effects": {"charisma": -1}},
-  {"id": "coffee_ring", "text": "A volunteer in {town} kept {leader}'s speech notes, coffee ring and all, and asked for them to be signed. They are pinned up in the town's library now.", "effects": {"goodwill": 0.01}}
+  {
+   "id": "banner",
+   "text": "{leader} spoke in a hall where a rival party had held a rally the night before. Their banner was still up behind the stage; nobody could find a ladder.",
+   "effects": {"charisma": -1}
+  },
+  {
+   "id": "coffee_ring",
+   "text": "A volunteer in {town} kept {leader}'s speech notes, coffee ring and all, and asked for them to be signed. They are pinned up in the town's library now.",
+   "effects": {"goodwill": 0.01}
+  }
  ]
 }

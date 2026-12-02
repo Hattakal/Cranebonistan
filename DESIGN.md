@@ -578,6 +578,8 @@ After two outside reviews found the monthly trip had the best feedback in the ga
 
 "The evening" (one small thing when the actions are spent) was a placebo (+0.01 goodwill at home). Now it does a sixth of a trip (CONFIG.smallTask 0.15) in the province you toured this month, else your home province, and says what it did ("Your vote in Giloford: 21.0% → 21.6%"), with a small glow on the map.
 
+
+The designer, on the routine: "it isn't about the trips being worth it but the menial task feeling like it is worth it." So the work leaves a trace: every province you have toured carries a row of tiny pennants in your colour under its name, one per visit (trips and convoy stops; a number after six), so after two years the map shows your road. And places remember you: the first trip story in a province is kept, and on a later visit, by chance (tours.json CALLBACK_CHANCE 0.4, once a province), the same people turn up again ("Back in Giloford: the fishmonger remembered you, and the two kilos"). Each of the fifteen trip stories has its return ("back"). A choice of what to do on each trip (town hall, market, radio) was proposed and turned down: it doesn't give the same visceral feeling.
 Measured after doubling (populist, best wording, two seeds, with trips → without): seed 1 27.3% and 102 seats → 25.1% and 59 seats; seed 2 23.1% and 30 seats → 27.2% and 83 seats. Inconclusive: the difference between seeds is larger than what trips do. A trip moves one province of about forty, so its national effect is small by nature; where it shows is in seats.
 
 ### Causes removed (December 2026)

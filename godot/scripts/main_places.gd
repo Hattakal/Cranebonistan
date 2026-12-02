@@ -88,6 +88,7 @@ func _tour_result(p: Paper, res: Dictionary, from_desk := false) -> void:
 	photo.custom_minimum_size = Vector2(0, 260)
 	p.add(photo)
 	if res.caption != "": p.small(res.caption)
+	if String(res.get("callback", "")) != "": p.boxed("Back in %s" % res.place, res.callback)
 	if res.story != "": p.text(res.story, 18)
 	if String(res.get("vignette", "")) != "": p.boxed("Also on the road", res.vignette)
 	var b: int = Game.jround(float(res.before) * 100)
