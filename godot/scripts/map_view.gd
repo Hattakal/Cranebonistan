@@ -554,15 +554,17 @@ func _convoy_cars(s: float) -> void:
 			draw_circle(c + Vector2(w * x, h * 1.02), h * 0.24, Look.N950)
 
 ## Where you have been: under each province's name, a tiny pennant in your colour for every
-## visit (trips and convoy stops); after six, a number.
+## visit (trips and convoy stops): a small waving flag, no pole; after five, a number.
 func _my_trace(s: float) -> void:
 	var h = maxf(10.0, 20 * s)
 	var col: Color = Look.lit(party_color)
 	for d in districts:
 		var n: int = int(my_visits.get(d.id, 0))
 		if n <= 0: continue
-		var shown: int = mini(n, 6)
-		var gap: float = h * 0.62
+		var shown: int = mini(n, 5)
+		var fw: float = h * 0.62   # a small flag, no pole, its top and bottom edges gently waving
+		var fh: float = h * 0.42
+		var gap: float = fw * 1.25
 		var x0: float = -(shown - 1) * gap / 2.0
 		var base0: Vector2 = to_screen(Vector2(d.label[0], d.label[1] + 62))
 		for a in areas:   # keep clear of a region's name and its "You 9%"
@@ -570,14 +572,21 @@ func _my_trace(s: float) -> void:
 			var rl: Vector2 = to_screen(Vector2(a.label[0], a.label[1]))
 			if absf(base0.x - rl.x) < 150 * maxf(s, 0.5) and base0.y > rl.y - 40 * maxf(s, 0.5) and base0.y < rl.y + 95 * maxf(s, 0.5): base0.y = rl.y + 95 * maxf(s, 0.5)
 		for i in shown:
-			var base = base0 + Vector2(x0 + i * gap, 0)
-			var top = base - Vector2(0, h)
-			draw_line(base, top, Color(Look.N950, 0.8), maxf(2.0, 3 * s), true)
-			draw_line(base, top, Color(Look.TXT, 0.85), maxf(1.0, 1.5 * s), true)
-			var flag = PackedVector2Array([top, top + Vector2(h * 0.55, h * 0.2), top + Vector2(0, h * 0.4)])
-			draw_polyline(PackedVector2Array([flag[0], flag[1], flag[2], flag[0]]), Color(Look.N950, 0.85), maxf(1.5, 2.5 * s), true)
-			draw_colored_polygon(flag, col)
-		if n > shown: _text(base0 + Vector2(x0 + shown * gap + h * 0.4, 0), "+%d" % (n - shown), Look.font("display_bold"), int(maxf(10, 14 * s)), col, Color(Look.N950, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
+			var c0: Vector2 = base0 + Vector2(x0 + i * gap - fw / 2.0, -fh)
+			var top = PackedVector2Array()
+			var bottom = PackedVector2Array()
+			for k in 9:
+				var u: float = k / 8.0
+				var wave: float = sin(u * TAU + i * 0.9) * fh * 0.16
+				top.append(c0 + Vector2(u * fw, wave))
+				bottom.append(c0 + Vector2(u * fw, fh + wave))
+			bottom.reverse()
+			var poly: PackedVector2Array = top + bottom
+			var outline: PackedVector2Array = poly.duplicate()
+			outline.append(poly[0])
+			draw_polyline(outline, Color(Look.N950, 0.85), maxf(1.5, 2.5 * s), true)
+			draw_colored_polygon(poly, col)
+		if n > shown: _text(base0 + Vector2(x0 + (shown - 0.5) * gap + 2, 0), "+%d" % (n - shown), Look.font("display_bold"), int(maxf(10, 14 * s)), col, Color(Look.N950, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
 
 ## Rival parties campaigning in a province lately: a small pennant in their colour, solid
 ## when they were there this month, faint the month after (the tooltip names them).
