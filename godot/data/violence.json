@@ -15,7 +15,7 @@
     {"tone": "statesman", "text": "There is no excuse for this. None. Whoever did it belongs in prison, and I hope they're there by the weekend."},
     {"tone": "folksy", "text": "Whatever you're angry about, you don't do this. Not in this country. Not in my name."}
    ]},
-  "allsides": {"label": "Condemn 'violence on all sides'", "help": "It sounds like a condemnation, and lets everyone hear what they want. The honest press notices what you didn't say.",
+  "allsides": {"label": "Condemn 'violence on all sides'", "help": "It sounds like a condemnation, and lets everyone hear what they want. The honest press notices what you *didn't* say.",
    "lines": [
     {"tone": "statesman", "text": "We condemn violence in all its forms, from whatever side it comes, and we always have."},
     {"tone": "folksy", "text": "Nobody wants this. But people should ask why so many are so angry."}

@@ -2,32 +2,32 @@
  "_note": "Carlos Martin, your advisor: the voice of the interface. Each line has an id; a recording saved as godot/assets/voice/carlos/<id>.ogg (or .wav) plays with it. 'tutorial' lines play in order on the first month; the rest are picked at random without repeating until a situation's lines run out. He spins, but never lies about a number: the numbers are always shown next to him.",
  "LINES": {
   "tutorial": [
-   {"id": "tut_1", "text": "Boss! Welcome to headquarters. It's not much yet: a desk, a map, a kettle. But it's yours, and I've got a feeling about you."},
+   {"id": "tut_1", "text": "Welcome to the headquarters, boss! I personally made sure everything is in order. I believe you will lead us to glory"},
    {"id": "tut_2", "text": "The desk on the left is what needs you right now. The map shows who leads where. Everything else is in the files along the top."},
    {"id": "tut_3", "text": "The whole country argues about something every month. Open Debates, pick a side, and say it your way. People remember how you said it."},
    {"id": "tut_4", "text": "You get three moves a month. Speak, start your own argument, open an office somewhere, dig into the competition. No wrong answers, boss. Well. Mostly."},
    {"id": "tut_5", "text": "When you're ready, press play and the weeks roll on. I'll be right here. I'm always right here."}
   ],
   "month_start": [
-   {"id": "month_1", "text": "New month, boss. Three fresh moves. The country's waiting."},
-   {"id": "month_2", "text": "A new month! I've cleared your diary. Well, I've cleared it of things I didn't think you'd enjoy."},
-   {"id": "month_3", "text": "Morning, boss. Coffee's on the desk, and so are the debates."},
+   {"id": "month_1", "text": "We are awaiting your moves this month, boss. The stage is yours."},
+   {"id": "month_2", "text": "A new month! I ensured our documents are 100% correct and devoid of anything unpleasant."},
+   {"id": "month_3", "text": "Morning, boss! I brought your coffee and a list of major debates on social media."},
    {"id": "month_4", "text": "Another month. You know, I keep a list of everything you get right. I need a bigger notebook."},
-   {"id": "month_5", "text": "Three moves this month. Make them count. Not that you'd do anything else."},
-   {"id": "month_6", "text": "Fresh month, fresh headlines. Somebody out there is saying something you could answer."}
+   {"id": "month_5", "text": "Morning, boss! Make this month's actions count, as you always do."},
+   {"id": "month_6", "text": "A fresh month to further our goals. There are headlines to be corrected by you."}
   ],
   "poll_up": [
-   {"id": "pollup_1", "text": "Up! Up, boss! I told the office you'd do this. I told them in writing."},
-   {"id": "pollup_2", "text": "The poll's up. The pollsters are finally catching up with what I already knew."},
-   {"id": "pollup_3", "text": "That's the trend, boss. That's the beginning of something."},
+   {"id": "pollup_1", "text": "Our numbers went up! I knew people would recognize greatness"},
+   {"id": "pollup_2", "text": "The poll's up. The pollsters are finally catching up to the reality."},
+   {"id": "pollup_3", "text": "We are trending upwards, our train has no brakes."},
    {"id": "pollup_4", "text": "Another rise. At this rate I'll have to learn how to address a minister."},
-   {"id": "pollup_5", "text": "Look at that line go. It's your instincts, boss. You can't teach that."}
+   {"id": "pollup_5", "text": "Our numbers are rising, to the surprise of no one."}
   ],
   "poll_down": [
-   {"id": "polldown_1", "text": "A small dip. Pollsters. They phone people during dinner and expect honesty."},
-   {"id": "polldown_2", "text": "It's down a little, but the people who matter haven't moved. I checked. Well, I'm fairly sure."},
-   {"id": "polldown_3", "text": "Polls go up, polls go down. Your vision stays the same. That's what they'll remember."},
-   {"id": "polldown_4", "text": "Margins of error, boss. Margins of error everywhere you look."},
+   {"id": "polldown_1", "text": "A small dip. Our voters are too busy and have no time to be harassed by those pollsters going door to door."},
+   {"id": "polldown_2", "text": "The numbers are down a little, but I wrote an angry fan mail to the newspapers to ensure they are properly punished"},
+   {"id": "polldown_3", "text": "Polls are notoriously finicky, boss. But your vision matters more than these numbers on a paper."},
+   {"id": "polldown_4", "text": "Margins of error, boss. It is the margins of error. I'm sure it is margins of error. I'm sure of it."},
    {"id": "polldown_5", "text": "A dip before the jump. Every great comeback starts with one."}
   ],
   "poll_flat": [
@@ -42,7 +42,7 @@
   "budget": [
    {"id": "budget_1", "text": "Budget time! The fun part. Where shall we put the money, boss?"},
    {"id": "budget_2", "text": "The quarterly ledger. I've sharpened your pencils."},
-   {"id": "budget_3", "text": "Money in, money out. You always know where it does the most good."},
+   {"id": "budget_3", "text": "Money in, money out. There is always a value in saving our money for your future endeavours."},
    {"id": "budget_4", "text": "A few donors have been in touch. Generous people. Very generous. I'm sure it's because they believe in you."}
   ],
   "event": [

@@ -120,12 +120,32 @@ func _event_step1(p: Paper, ev: Dictionary) -> void:
 		var ch: Dictionary = ev.choices[i]
 		p.card("index", func(box):
 			box.add_child(Look.label(ch.label, "news_bold", 21, Look.INK, true))
-			if ch.has("note"): box.add_child(Look.label(ch.note, "body", 13, Look.MUTED, true))
+			if ch.has("note"): box.add_child(_note_label(String(ch.note)))
 			_effects_lines(box, ch.effects),
 			func():
 				if ch.get("lines", []).size(): _event_step2(p, ev, i)
 				else: _event_result(p, G.resolve_event(S, i, -1), ev))
 	p.top()
+
+## A choice's note, in small muted type; a word marked *like this* in the data shows in bold.
+func _note_label(t: String) -> Control:
+	if not t.contains("*"): return Look.label(t, "body", 13, Look.MUTED, true)
+	var parts: PackedStringArray = t.split("*")
+	var bb = ""
+	for i in parts.size(): bb += ("[b]%s[/b]" % parts[i]) if i % 2 == 1 else parts[i]
+	var r = RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size.x = 200
+	r.add_theme_font_override("normal_font", Look.font("body"))
+	r.add_theme_font_override("bold_font", Look.font("body_bold"))
+	r.add_theme_font_size_override("normal_font_size", Look.fs(13))
+	r.add_theme_font_size_override("bold_font_size", Look.fs(13))
+	r.add_theme_color_override("default_color", Look.MUTED)
+	r.text = bb
+	return r
 
 func _event_step2(p: Paper, ev: Dictionary, i: int) -> void:
 	var ch: Dictionary = ev.choices[i]

@@ -11,7 +11,7 @@ Carlos is the voice of headquarters: the advisor who hypes you up, spins every n
 
 | File | Line |
 |---|---|
-| `tut_1` | Boss! Welcome to headquarters. It's not much yet: a desk, a map, a kettle. But it's yours, and I've got a feeling about you. |
+| `tut_1` | Welcome to the headquarters, boss! I personally made sure everything is in order. I believe you will lead us to glory |
 | `tut_2` | The desk on the left is what needs you right now. The map shows who leads where. Everything else is in the files along the top. |
 | `tut_3` | The whole country argues about something every month. Open Debates, pick a side, and say it your way. People remember how you said it. |
 | `tut_4` | You get three moves a month. Speak, start your own argument, open an office somewhere, dig into the competition. No wrong answers, boss. Well. Mostly. |
@@ -22,33 +22,33 @@ Carlos is the voice of headquarters: the advisor who hypes you up, spins every n
 
 | File | Line |
 |---|---|
-| `month_1` | New month, boss. Three fresh moves. The country's waiting. |
-| `month_2` | A new month! I've cleared your diary. Well, I've cleared it of things I didn't think you'd enjoy. |
-| `month_3` | Morning, boss. Coffee's on the desk, and so are the debates. |
+| `month_1` | We are awaiting your moves this month, boss. The stage is yours. |
+| `month_2` | A new month! I ensured our documents are 100% correct and devoid of anything unpleasant. |
+| `month_3` | Morning, boss! I brought your coffee and a list of major debates on social media. |
 | `month_4` | Another month. You know, I keep a list of everything you get right. I need a bigger notebook. |
-| `month_5` | Three moves this month. Make them count. Not that you'd do anything else. |
-| `month_6` | Fresh month, fresh headlines. Somebody out there is saying something you could answer. |
+| `month_5` | Morning, boss! Make this month's actions count, as you always do. |
+| `month_6` | A fresh month to further our goals. There are headlines to be corrected by you. |
 
 ## Poll up
 *Delighted, like he called it all along.*
 
 | File | Line |
 |---|---|
-| `pollup_1` | Up! Up, boss! I told the office you'd do this. I told them in writing. |
-| `pollup_2` | The poll's up. The pollsters are finally catching up with what I already knew. |
-| `pollup_3` | That's the trend, boss. That's the beginning of something. |
+| `pollup_1` | Our numbers went up! I knew people would recognize greatness |
+| `pollup_2` | The poll's up. The pollsters are finally catching up to the reality. |
+| `pollup_3` | We are trending upwards, our train has no brakes. |
 | `pollup_4` | Another rise. At this rate I'll have to learn how to address a minister. |
-| `pollup_5` | Look at that line go. It's your instincts, boss. You can't teach that. |
+| `pollup_5` | Our numbers are rising, to the surprise of no one. |
 
 ## Poll down
 *Smoothing it over. Light, quick, never worried out loud.*
 
 | File | Line |
 |---|---|
-| `polldown_1` | A small dip. Pollsters. They phone people during dinner and expect honesty. |
-| `polldown_2` | It's down a little, but the people who matter haven't moved. I checked. Well, I'm fairly sure. |
-| `polldown_3` | Polls go up, polls go down. Your vision stays the same. That's what they'll remember. |
-| `polldown_4` | Margins of error, boss. Margins of error everywhere you look. |
+| `polldown_1` | A small dip. Our voters are too busy and have no time to be harassed by those pollsters going door to door. |
+| `polldown_2` | The numbers are down a little, but I wrote an angry fan mail to the newspapers to ensure they are properly punished |
+| `polldown_3` | Polls are notoriously finicky, boss. But your vision matters more than these numbers on a paper. |
+| `polldown_4` | Margins of error, boss. It is the margins of error. I'm sure it is margins of error. I'm sure of it. |
 | `polldown_5` | A dip before the jump. Every great comeback starts with one. |
 
 ## Poll flat
@@ -75,7 +75,7 @@ Carlos is the voice of headquarters: the advisor who hypes you up, spins every n
 |---|---|
 | `budget_1` | Budget time! The fun part. Where shall we put the money, boss? |
 | `budget_2` | The quarterly ledger. I've sharpened your pencils. |
-| `budget_3` | Money in, money out. You always know where it does the most good. |
+| `budget_3` | Money in, money out. There is always a value in saving our money for your future endeavours. |
 | `budget_4` | A few donors have been in touch. Generous people. Very generous. I'm sure it's because they believe in you. |
 
 ## Event

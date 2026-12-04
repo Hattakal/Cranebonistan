@@ -660,7 +660,7 @@ func act_raise(s: Dictionary, opt: Dictionary, side: String, line_index: int) ->
 	else:
 		for pop in s.pops: pop.aware.player = clampf2(pop.aware.player + (1 - pop.aware.player) * 0.005, 0, 1)
 		text = "Nobody picked it up. The papers ran it on page eleven, under the weather."
-	_log(s, "initiative", "Tried to start a debate on %s: %s" % [opt.title.to_lower(), "it caught on." if caught else "it fizzled."])
+	_log(s, "initiative", "Tried to start a debate on %s: %s" % [opt.title.to_lower(), "It caught on." if caught else "it fizzled."])
 	return {"ok": true, "caught": caught, "title": opt.title, "quote": line.text, "delivery": delivery, "text": text, "extra": text,
 		"before": perceived_before, "after": player_party(s).perceived.duplicate(),
 		"flips": s.flips.slice(flips_before), "changes": group_changes(s, before)}
@@ -863,7 +863,7 @@ func deliver_line(s: Dictionary, line: Dictionary, quick := false) -> Dictionary
 	var style_note = ""
 	if total > 3 and tone == top[0] and share > 0.45:
 		gain_charisma(player, 0.25 if quick else 0.5)
-		style_note = "It sounded like you. People are starting to recognise your voice."
+		style_note = "It sounded like you. " + ("People are starting to recognise your voice." if player.charisma < 50 else ("People know that voice now." if player.charisma < 75 else "Nobody else in politics sounds like that."))
 	elif total > 3 and tone != top[0] and share > 0.5:
 		player.charisma = clampf2(player.charisma - 0.6, 10, 100)
 		style_note = "It didn't sound like you. Some voters wonder who the real you is."

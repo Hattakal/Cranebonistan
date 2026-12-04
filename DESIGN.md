@@ -572,6 +572,10 @@ See the file table in [README.md](README.md). *History:* the browser prototype s
 
 ## 11. Directions decided (November 2026), not built yet
 
+### The designer's first rewrite (December 2026)
+
+The first batch of the designer's rewrite (texts.csv) is in: fifteen of Carlos's lines, now more eager and formal, a party apparatchik who has polished every document for you ("Margins of error, boss. It is the margins of error. I'm sure it is margins of error. I'm sure of it."), a few press and style notes. Carlos will be voiced by the designer in his own (Turkish) accent: most players won't place it, and it fits an invented country; his name may change to one from the game's own name pools. The note after a speech in your usual voice now grows with you ("People are starting to recognise your voice", then "People know that voice now", then "Nobody else in politics sounds like that"). A choice's note can mark a word *like this* in the data to show it in bold: "The honest press notices what you **didn't** say" (the designer read past it several times).
+
 ### Trips matter more; the evening counts (December 2026)
 
 After two outside reviews found the monthly trip had the best feedback in the game but barely moved results (a test player without trips did as well as one with them), the designer doubled trips (CONFIG.tripPower 2; the convoy keeps its own strength), asked for a warning before going back too soon, and for visuals that sell it. The province sheet now says, before you go, "You were here 2 months ago: a trip now counts for 63% of a full one", and the button carries the percentage. After a trip (and a convoy stop) the province glows with lamplight on the map and your gain rises out of it ("+2.4%").
